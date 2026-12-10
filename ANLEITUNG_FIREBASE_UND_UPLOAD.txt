@@ -1,0 +1,80 @@
+MAHMOUD LERNWELT – FERTIGES UPLOAD-PAKET
+==========================================
+
+INHALT
+- index.html: bestehende Lernwelt mit Firebase-E-Mail/Passwort-Anmeldung,
+  Google-Anmeldung, Online-Profilen und Admin-Übersicht
+- firestore.rules: Sicherheitsregeln für Benutzerprofile und Login-Verlauf
+- manifest.webmanifest, service-worker.js und icons/: vorhandene PWA-Dateien
+
+WICHTIG: VOR DEM ERSTEN START EINMAL FIREBASE EINRICHTEN
+=======================================================
+
+1. Firebase öffnen:
+   https://console.firebase.google.com/project/mahmoud-ee58a
+
+2. Authentication aktivieren:
+   - Build > Authentication > Get started
+   - Sign-in method:
+     * Email/Password aktivieren
+     * Google aktivieren
+   - Bei Google die Support-E-Mail auswählen und speichern.
+   - Authentication > Settings > Authorized domains:
+     * mahmoud-wissen.github.io hinzufügen, falls nicht bereits vorhanden.
+
+3. Firestore anlegen:
+   - Build > Firestore Database > Create database
+   - Produktionsmodus wählen und eine passende Region auswählen.
+   - Danach den Tab Rules öffnen.
+   - Den kompletten Inhalt aus der Datei firestore.rules einsetzen und Publish drücken.
+
+4. Admin-Konto:
+   - In Firebase Authentication mit genau dieser E-Mail registrieren:
+     Mahmoudalasaad80@gmail.com
+   - Die E-Mail-Bestätigung abschließen.
+   - Nur ein bestätigtes Konto mit genau dieser E-Mail erhält Admin-Leserechte.
+   - Falls du eine andere Admin-Adresse nutzen möchtest, ändere sie in BEIDEN Stellen:
+     a) index.html: ADMIN_EMAIL
+     b) firestore.rules: isAdmin() E-Mail-Vergleich
+     Danach Firestore-Regeln erneut veröffentlichen.
+
+WEBSITE HOCHLADEN
+=================
+1. ZIP entpacken.
+2. Alle Dateien und den Ordner icons/ in dein bestehendes GitHub-Repository
+   Mahmoud-wissen/Mahmoud hochladen.
+3. Die neue index.html und firestore.rules nicht in einen Unterordner legen.
+   firestore.rules ist für das manuelle Einfügen in Firebase gedacht; GitHub
+   Pages führt diese Regeln nicht automatisch aus.
+4. Commit/Änderungen speichern. GitHub Pages veröffentlicht danach die Website.
+5. Website öffnen:
+   https://mahmoud-wissen.github.io/Mahmoud/
+
+FUNKTIONEN
+==========
+- Registrierung und Anmeldung per E-Mail/Passwort
+- Google-Anmeldung per Popup
+- Benutzerprofil-Dokument in Firestore (Name, E-Mail, Erstellungszeit, letzte Anmeldung)
+- Login-Ereignisse mit serverseitigem Zeitstempel
+- Admin-Übersicht mit bis zu 100 Benutzern und 100 letzten Anmeldungen
+- Vorhandene Lernfunktionen, Tasbih-Perlenanimation und PWA-Dateien bleiben erhalten
+
+SICHERHEIT / GRENZEN
+====================
+- Die Admin-E-Mail ist im Frontend nur für die Anzeige verborgen/aktiviert;
+  die eigentliche Zugriffssperre liegt in firestore.rules.
+- Veröffentliche die Firestore-Regeln unbedingt vor dem produktiven Einsatz.
+- Diese Vorlage speichert Kontoprofile und Login-Zeitpunkte in Firestore.
+  Der Lernfortschritt und Tasbih-Zähler bleiben wie bisher lokal im Browser.
+- Es gibt keine automatische Cloud-Synchronisierung des Lernfortschritts.
+- Firestore kann beim ersten Admin-Aufruf einen Index-Hinweis anzeigen, falls
+  Firebase für die Sortierung einen zusammengesetzten Index verlangt. Die hier
+  verwendeten einzelnen Sortierungen benötigen normalerweise keinen solchen Index.
+- Firebase Web-Konfigurationswerte sind für Client-Apps vorgesehen. Schütze Daten
+  über Authentication und Firestore Rules, nicht durch Verstecken des API-Schlüssels.
+
+DATENSCHUTZ
+===========
+Informiere Besucher vor dem Einsatz darüber, dass E-Mail-Adresse, Profilname und
+Anmeldezeitpunkte verarbeitet werden. Ergänze eine passende Datenschutzerklärung
+und prüfe die für deinen Betrieb geltenden Datenschutzpflichten (insbesondere DSGVO).

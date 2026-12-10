@@ -190,16 +190,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:600px){.prayer-settings{grid-template-columns:1fr}#prayerTimes{grid-template-columns:1fr}.dua-toolbar{grid-template-columns:1fr}.bottomnav button{font-size:.64rem}.bottomnav button span:first-child{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-
-/* Fester Qur'an-Audioplayer am unteren Bildschirmrand */
-#quranAudioDock{position:fixed;left:0;right:0;bottom:0;z-index:9998;background:rgba(17,55,39,.97);color:#fff;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-shadow:0 -8px 28px #102e1d40;display:none;backdrop-filter:blur(12px)}
-#quranAudioDock.visible{display:block}
-#quranAudioDock .dock-inner{width:min(100%,980px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
-#quranDockTitle{font-weight:900;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#quranMainAudio{display:block;width:100%;height:38px;margin:0;accent-color:#f5d17b}
-body{padding-bottom:92px}
-.quran-word.playing{background:#ffe5a0!important;color:#382b0b!important;outline:3px solid #d5a73d}
-@media(max-width:520px){#quranAudioDock{padding-top:8px}#quranDockTitle{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -207,15 +197,17 @@ body{padding-bottom:92px}
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-card">
   <div class="auth-mark">🦉📚</div><h1 id="authTitle">Willkommen in Mahmouds Lernwelt</h1>
-  <p id="authIntro">Melde dich an oder erstelle ein Konto auf diesem Gerät.</p>
+  <p id="authIntro">Melde dich mit deinem Online-Konto an oder erstelle ein neues Konto.</p>
   <div id="authLanguageWrap"><label for="authLanguage">🌍 Sprache / اللغة / Language</label><select id="authLanguage" onchange="setAppLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="ar">🇸🇦 العربية</option><option value="en">🇬🇧 English</option></select></div>
   <form id="authForm" onsubmit="event.preventDefault();submitLocalAuth()">
-   <label for="authName">Benutzername</label><input id="authName" autocomplete="username" minlength="2" maxlength="30" required placeholder="Dein Name">
-   <label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mindestens 8 Zeichen">
+   <label for="authName">Dein Name</label><input id="authName" autocomplete="name" minlength="2" maxlength="60" required placeholder="Dein Name">
+   <label for="authEmail">E-Mail-Adresse</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@beispiel.de">
+   <label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mindestens 6 Zeichen">
    <div class="auth-actions"><button class="primary" type="submit" id="authSubmit">Anmelden</button><button class="soft" type="button" onclick="toggleAuthMode()" id="authToggle">Konto erstellen</button></div>
   </form>
+  <button class="soft" type="button" id="googleSignIn" style="width:100%;margin-top:10px">Mit Google anmelden</button>
   <p id="authStatus" class="small" aria-live="polite"></p>
-  <p class="auth-note">Datenschutzhinweis: Dies ist nur eine lokale Profil-Sperre auf diesem Gerät, kein sicherer Kontoschutz. Lernstand und Profil bleiben im Browser. Teile das Gerät nur mit Personen, denen du vertraust; für echte Konten braucht es einen geschützten Server.</p>
+  <p class="auth-note">Dein Konto wird mit Firebase Authentication verwaltet. Dein Profil und Anmeldezeitpunkte werden in Firestore gespeichert. Verwende ein eigenes Passwort und teile es mit niemandem.</p>
  </div>
 </div>
 <header class="topbar">
@@ -316,7 +308,7 @@ body{padding-bottom:92px}
       </div>
       <div class="quran-actions"><button type="button" onclick="playQuranRange()">▶ Bereich abspielen</button><button type="button" onclick="stopQuranAudio()">⏹ Stoppen</button><button type="button" onclick="playQuranFromStart()">▶ Ganze Sure</button></div>
       <p id="quranPlaybackStatus" class="small" aria-live="polite">Lade eine Sure und wähle dann deinen Versbereich.</p>
-
+      <audio id="quranMainAudio" class="quran-audio" controls preload="none"></audio>
     </div>
     <p class="dhikr-tip">📖 Die Versnummern stehen beim Text. Du kannst einen Bereich wie Vers 6 bis 9 auswählen und diesen mehrfach hintereinander üben.</p>
 <div class="panel" style="background:#f5faf5;margin:12px 0">
@@ -507,15 +499,12 @@ body{padding-bottom:92px}
   </div>
   <div class="panel" style="margin-top:15px">
     <h2>🔐 Administrator-Bereich</h2>
-    <p class="small">Wichtiger Sicherheitshinweis: Eine reine HTML-Datei kann keinen echten Administrator-Schutz bieten. Ein Code im Browser wäre für technisch versierte Nutzer auslesbar. Der geschützte Admin-Zugang bleibt deshalb deaktiviert, bis ein Server mit echter Anmeldung eingerichtet ist.</p>
-    <p class="small">Lokale Anmeldeverläufe sind keine verlässliche Sicherheits- oder Kinderschutzfunktion.</p>
-    <button class="soft" type="button" disabled aria-disabled="true">Admin-Zugang erst mit Server verfügbar</button>
+    <p class="small">Der Administratorzugang ist auf das in den Firestore-Regeln eingetragene Admin-Konto beschränkt. Melde dich mit deiner bestätigten Admin-E-Mail an.</p>
+    <button class="soft" type="button" id="adminRefresh" hidden onclick="unlockAdmin()">Admin-Daten laden</button>
     <p id="adminStatus" class="small" aria-live="polite"></p>
     <div id="adminPanel" hidden style="margin-top:12px">
-      <h3>📋 Anmeldeübersicht</h3>
-      <p class="small">Gespeichert werden Benutzername und Zeitpunkt der Anmeldung – nur in diesem Browser auf diesem Gerät.</p>
-      <div id="loginHistory"></div>
-      <button class="soft" type="button" onclick="clearLoginHistory()">Anmeldeübersicht löschen</button>
+      <h3>👥 Registrierte Benutzer</h3><div id="adminUsers"></div>
+      <h3>📋 Letzte Anmeldungen</h3><div id="loginHistory"></div>
     </div>
   </div>
   <div class="panel" style="margin-top:15px">
@@ -528,7 +517,7 @@ body{padding-bottom:92px}
 
 <section id="profileScreen" class="screen">
   <div class="backline"><button onclick="showScreen('homeScreen')">← Start</button><b>Mein Profil</b></div>
-  <div class="panel"><div style="font-size:3rem">🦉</div><h2>Mein Lernprofil</h2><p id="profileGreeting">Du kannst freiwillig ein Profil mit deinem Namen anlegen oder ohne Anmeldung weitermachen.</p><div class="panel" style="background:#f4faf4;box-shadow:none;margin:12px 0"><label for="learnerName"><b>Dein Name</b></label><input id="learnerName" maxlength="30" placeholder="Name für deinen Pokal" style="width:100%;padding:12px;border:1px solid #d5e5d7;border-radius:12px;font:inherit;margin:8px 0"><button class="secondary" onclick="saveLearnerProfile()">Profil freiwillig speichern</button><p class="small">Info: Das ist ein lokales Profil auf diesem Gerät, kein Online-Konto. Es ist keine E-Mail oder Passwort nötig. Ohne Profil kannst du die Lernwelt genauso benutzen.</p></div><div class="barline"><b>🔥 Deine Lernserie</b><b id="profileStreak">0 Tage</b></div><p class="small">Dein Lernfortschritt bleibt auf diesem Gerät gespeichert. Sichere ihn regelmäßig in den Einstellungen.</p><div class="barline"><b>Gelernte Buchstaben</b><b id="profileLetters">0 / 28</b></div><div class="barline"><b>Bestandene Prüfungen</b><b id="profileExams">0</b></div><div class="barline"><b>Lernmodus</b><b id="profileMode">Noch nicht gewählt</b></div><hr style="border:0;border-top:1px solid #e6eee6;margin:17px 0"><h3>🏆 Deine Pokale</h3><p class="small">Pokale werden bei 3, 7, 14 und 30 Lerntagen in Folge freigeschaltet. Auf dem Pokal steht dein Profilname.</p><div id="streakTrophies" class="feature-grid"></div><h3 style="margin-top:18px">🏅 Deine Abzeichen</h3><div id="badges" class="feature-grid"></div><button class="soft" style="margin-top:15px" onclick="resetProgress()">Fortschritt zurücksetzen</button> <button class="soft" style="margin-top:15px" onclick="localLogout()">Abmelden</button></div>
+  <div class="panel"><div style="font-size:3rem">🦉</div><h2>Mein Lernprofil</h2><p id="profileGreeting">Du kannst freiwillig ein Profil mit deinem Namen anlegen oder ohne Anmeldung weitermachen.</p><div class="panel" style="background:#f4faf4;box-shadow:none;margin:12px 0"><label for="learnerName"><b>Dein Name</b></label><input id="learnerName" maxlength="30" placeholder="Name für deinen Pokal" style="width:100%;padding:12px;border:1px solid #d5e5d7;border-radius:12px;font:inherit;margin:8px 0"><button class="secondary" onclick="saveLearnerProfile()">Profil freiwillig speichern</button><p class="small">Dein Online-Konto wird über Firebase verwaltet. Lernfortschritt und Pokale bleiben weiterhin zusätzlich lokal in diesem Browser gespeichert. Sichere deinen Lernstand regelmäßig über die Einstellungen.</p></div><div class="barline"><b>🔥 Deine Lernserie</b><b id="profileStreak">0 Tage</b></div><p class="small">Dein Lernfortschritt bleibt auf diesem Gerät gespeichert. Sichere ihn regelmäßig in den Einstellungen.</p><div class="barline"><b>Gelernte Buchstaben</b><b id="profileLetters">0 / 28</b></div><div class="barline"><b>Bestandene Prüfungen</b><b id="profileExams">0</b></div><div class="barline"><b>Lernmodus</b><b id="profileMode">Noch nicht gewählt</b></div><hr style="border:0;border-top:1px solid #e6eee6;margin:17px 0"><h3>🏆 Deine Pokale</h3><p class="small">Pokale werden bei 3, 7, 14 und 30 Lerntagen in Folge freigeschaltet. Auf dem Pokal steht dein Profilname.</p><div id="streakTrophies" class="feature-grid"></div><h3 style="margin-top:18px">🏅 Deine Abzeichen</h3><div id="badges" class="feature-grid"></div><button class="soft" style="margin-top:15px" onclick="resetProgress()">Fortschritt zurücksetzen</button> <button class="soft" style="margin-top:15px" onclick="localLogout()">Abmelden</button></div>
 </section>
 </main>
 
@@ -826,33 +815,11 @@ async function loadQuranSurah(){
   renderQuranAyahs();document.getElementById('quranFromAyah').value=1;document.getElementById('quranToAyah').value=quranCurrentAyahs.length;document.getElementById('quranPlaybackStatus').textContent='Bereit: '+quranCurrentAyahs.length+' Verse geladen.';
  }catch(e){status.textContent='Diese Übersetzung konnte nicht geladen werden. Wähle eine andere Sprache oder versuche es später erneut.';}
 }
-const quranWordAudioCache=new Map();
-function showQuranDock(title){const dock=document.getElementById('quranAudioDock');if(dock)dock.classList.add('visible');const label=document.getElementById('quranDockTitle');if(label)label.textContent=title||'Qur’an-Rezitation';}
-function clearQuranWordHighlight(){document.querySelectorAll('.quran-word.playing').forEach(el=>el.classList.remove('playing'));}
-async function getQuranWordAudio(chapter,verse){
- const key=chapter+':'+verse;if(quranWordAudioCache.has(key))return quranWordAudioCache.get(key);
- const url='https://api.quran.com/api/v4/verses/by_key/'+encodeURIComponent(key)+'?words=true&word_fields=audio_url%2Ctext_uthmani&language=de';
- const response=await fetch(url);if(!response.ok)throw new Error('Wort-Audio konnte nicht geladen werden.');
- const data=await response.json();const words=(data.verse&&data.verse.words)||[];
- const playable=words.filter(w=>w.char_type_name==='word'&&w.audio_url);
- if(!playable.length)throw new Error('Für dieses Wort ist keine Einzelaufnahme verfügbar.');
- quranWordAudioCache.set(key,playable);return playable;
-}
-async function speakQuranWord(chapter,verse,index,button){
- const player=document.getElementById('quranMainAudio');if(!player)return;
- try{
-  // Eine Wortauswahl beendet eine eventuell laufende Vers-Wiedergabeschlange.
-  quranPlaybackActive=false;quranPlayQueue=[];quranQueueIndex=0;
-  player.pause();
-  if(window.speechSynthesis)window.speechSynthesis.cancel();
-  showQuranDock('Lade einzelnes Wort · Sure '+chapter+', Vers '+verse+' …');
-  const words=await getQuranWordAudio(chapter,verse);const item=words[index];
-  if(!item)throw new Error('Die Einzelaufnahme für dieses Wort wurde nicht gefunden.');
-  clearQuranWordHighlight();if(button)button.classList.add('playing');
-  const audioUrl=/^https?:/i.test(item.audio_url)?item.audio_url:new URL(item.audio_url.replace(/^\/+/,''),'https://audio.qurancdn.com/').href;
-  player.pause();player.src=audioUrl;player.playbackRate=1;showQuranDock('Einzelnes Wort · Sure '+chapter+', Vers '+verse+' · '+(item.text_uthmani||button?.textContent||''));
-  await player.play();
- }catch(error){showQuranDock('Audio nicht verfügbar');showToast(error.message||'Wort-Audio konnte nicht abgespielt werden.');}
+function speakQuranWord(word){
+ if(!('speechSynthesis' in window)){showToast('Dein Browser unterstützt keine Sprachausgabe.');return}
+ speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.lang='ar-SA';utterance.rate=0.72;
+ const voices=speechSynthesis.getVoices();const arabic=voices.find(v=>/^ar([-_]|$)/i.test(v.lang));if(arabic)utterance.voice=arabic;
+ speechSynthesis.speak(utterance);
 }
 function renderQuranAyahs(){
  const host=document.getElementById('quranAyahs'); if(!host)return;host.innerHTML='';
@@ -860,7 +827,7 @@ function renderQuranAyahs(){
   const card=document.createElement('article');card.className='quran-ayah';
   const meta=document.createElement('div');meta.className='quran-meta';meta.textContent='Vers '+a.number;card.append(meta);
   const ar=document.createElement('div');ar.className='quran-arabic';ar.lang='ar';ar.dir='rtl';
-  a.arabic.trim().split(/\s+/).forEach((word,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='quran-word';btn.textContent=word;btn.title='Wort '+(index+1)+' anhören';btn.setAttribute('aria-label','Wort '+(index+1)+' anhören: '+word);btn.onclick=()=>speakQuranWord(Number(document.getElementById('quranSurah').value),a.number,index,btn);ar.append(btn);ar.append(document.createTextNode(' '));});
+  a.arabic.trim().split(/\s+/).forEach((word,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='quran-word';btn.textContent=word;btn.title='Wort '+(index+1)+' anhören';btn.setAttribute('aria-label','Wort '+(index+1)+' anhören: '+word);btn.onclick=()=>speakQuranWord(word);ar.append(btn);ar.append(document.createTextNode(' '));});
   card.append(ar);
   if(a.translation){const tr=document.createElement('div');tr.className='quran-translation';tr.textContent=a.translation;card.append(tr);}
   const practice=document.createElement('button');practice.type='button';practice.textContent='🎙️ Diesen Vers üben';practice.style.cssText='margin-top:8px;padding:9px 12px;border-radius:10px;background:#e8f3e9;color:#23563d;font-weight:800';practice.onclick=()=>{tartilExpectedAyah=a.arabic;document.getElementById('tartilStatus').textContent='Vers '+a.number+' ausgewählt. Tippe auf „Meine Rezitation aufnehmen“.';document.getElementById('tartilResult').textContent=''};card.append(practice);
@@ -871,7 +838,7 @@ function renderQuranAyahs(){
 let quranPlayQueue=[],quranQueueIndex=0,quranRepeatLeft=1,quranRepeatTotal=1,quranPlaybackActive=false;
 function stopQuranAudio(){
  const player=document.getElementById('quranMainAudio');if(player){player.pause();player.removeAttribute('src');player.load();}
- quranPlaybackActive=false;quranPlayQueue=[];clearQuranWordHighlight();const status=document.getElementById('quranPlaybackStatus');if(status)status.textContent='Wiedergabe gestoppt.';
+ quranPlaybackActive=false;quranPlayQueue=[];const status=document.getElementById('quranPlaybackStatus');if(status)status.textContent='Wiedergabe gestoppt.';
 }
 function playQuranRange(){
  if(!quranCurrentAyahs.length){showToast('Bitte zuerst eine Sure laden.');return;}
@@ -887,7 +854,7 @@ function playNextQuranAyah(){
  if(!quranPlaybackActive)return;
  const player=document.getElementById('quranMainAudio'),status=document.getElementById('quranPlaybackStatus');
  if(quranQueueIndex>=quranPlayQueue.length){quranRepeatLeft--;if(quranRepeatLeft>0)quranQueueIndex=0;else{quranPlaybackActive=false;if(status)status.textContent='Fertig! Dein Versbereich wurde '+quranRepeatTotal+'-mal abgespielt.';return;}}
- const ayah=quranPlayQueue[quranQueueIndex];showQuranDock('Sure '+document.getElementById('quranSurah').value+' · Vers '+ayah.number+' · Rezitation');clearQuranWordHighlight();player.src=ayah.audio;player.playbackRate=Number(document.getElementById('tartilSpeed')?.value||0.8);
+ const ayah=quranPlayQueue[quranQueueIndex];player.src=ayah.audio;player.playbackRate=Number(document.getElementById('tartilSpeed')?.value||0.8);
  if(status)status.textContent='Wiederholung '+(quranRepeatTotal-quranRepeatLeft+1)+'/'+quranRepeatTotal+' · Vers '+ayah.number+' von '+quranPlayQueue[quranPlayQueue.length-1].number;
  quranQueueIndex++;player.play().catch(()=>{quranPlaybackActive=false;if(status)status.textContent='Audio konnte nicht automatisch starten. Tippe auf ▶ im Audio-Player.';});
 }
@@ -896,7 +863,6 @@ function playQuranFromStart(){
  document.getElementById('quranFromAyah').value=1;document.getElementById('quranToAyah').value=quranCurrentAyahs.length;document.getElementById('quranRepeat').value=1;playQuranRange();
 }
 document.addEventListener('DOMContentLoaded',()=>{const player=document.getElementById('quranMainAudio');if(player)player.addEventListener('ended',playNextQuranAyah);});
-document.addEventListener('DOMContentLoaded',()=>{const player=document.getElementById('quranMainAudio');if(player){player.addEventListener('pause',()=>{if(!player.ended)clearQuranWordHighlight();});player.addEventListener('ended',clearQuranWordHighlight);player.addEventListener('error',()=>{const t=document.getElementById('quranDockTitle');if(t)t.textContent='Audio konnte nicht geladen werden';});}});
 
 const prophetStories=[
 ['Adam','Allah erschuf Adam und lehrte ihn die Namen. Adam und seine Frau lebten zunächst im Garten. Nachdem sie von dem Baum gegessen hatten, wandten sie sich reuevoll Allah zu. Allah nahm ihre Reue an und bestimmte, dass die Menschen auf der Erde leben. Adam gilt als erster Mensch und erster Prophet.','Lehre: Fehler eingestehen, um Vergebung bitten und aus Fehlern lernen.'],
@@ -1194,7 +1160,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  localStorage.removeItem('mahmoudTranslationKey');
  ['mahmoud_aiEndpoint','mahmoud_aiModel','mahmoud_aiApiKey'].forEach(k=>localStorage.removeItem(k));
  const lang=['de','ar','en'].includes(localStorage.getItem('mahmoudLanguage'))?localStorage.getItem('mahmoudLanguage'):'de';const sel=document.getElementById('appLanguage');if(sel)sel.value=lang;const loginSel=document.getElementById('authLanguage');if(loginSel)loginSel.value=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';if(lang!=='de')setTimeout(()=>translateWholeApp(lang),250);
- if(localStorage.getItem('mahmoud_session')==='1'){document.getElementById('authGate').style.display='none';document.body.style.overflow='';}else{document.body.style.overflow='hidden';}
+ document.getElementById('authGate').style.display='flex';document.body.style.overflow='hidden';
 });
 </script>
 
@@ -1214,12 +1180,211 @@ window.addEventListener('beforeinstallprompt', event => {
 });
 </script>
 
-<div id="quranAudioDock" role="region" aria-label="Qur'an Audio-Player">
- <div class="dock-inner">
-  <div id="quranDockTitle" aria-live="polite">Qur'an-Audio bereit</div>
-  <audio id="quranMainAudio" controls preload="none" aria-label="Qur’an-Audio abspielen, pausieren und steuern"></audio>
- </div>
-</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut, sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, collection, addDoc, serverTimestamp,
+  query, orderBy, limit, getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD67KshQEHd95jDV5Ll_LwwWen9osyqJvI",
+  authDomain: "mahmoud-ee58a.firebaseapp.com",
+  projectId: "mahmoud-ee58a",
+  storageBucket: "mahmoud-ee58a.firebasestorage.app",
+  messagingSenderId: "65393615330",
+  appId: "1:65393615330:web:48237fe4335e5235d119bb",
+  measurementId: "G-V4X1YFFPDR"
+};
+
+const ADMIN_EMAIL = "Mahmoudalasaad80@gmail.com".toLowerCase();
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+let mode = "login";
+let lastRecordedUid = null;
+
+const $ = (id) => document.getElementById(id);
+function status(message) { const el = $("authStatus"); if (el) el.textContent = message; }
+function showGate(show) {
+  const gate = $("authGate");
+  if (gate) gate.style.display = show ? "flex" : "none";
+  document.body.style.overflow = show ? "hidden" : "";
+}
+function friendlyError(error) {
+  const messages = {
+    "auth/email-already-in-use": "Diese E-Mail-Adresse hat bereits ein Konto. Melde dich bitte an.",
+    "auth/invalid-email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "auth/weak-password": "Das Passwort muss mindestens 6 Zeichen lang sein.",
+    "auth/invalid-credential": "E-Mail-Adresse oder Passwort ist nicht richtig.",
+    "auth/popup-closed-by-user": "Das Google-Anmeldefenster wurde geschlossen.",
+    "auth/unauthorized-domain": "Diese Website ist in Firebase noch nicht als autorisierte Domain eingetragen.",
+    "permission-denied": "Firebase hat den Zugriff verweigert. Prüfe, ob die Firestore-Regeln veröffentlicht wurden.",
+    "unavailable": "Firebase ist gerade nicht erreichbar. Prüfe deine Internetverbindung."
+  };
+  return messages[error?.code] || error?.message || "Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
+}
+async function ensureUserDocument(user, displayName) {
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+  const name = displayName || user.displayName || user.email?.split("@")[0] || "Lernwelt-Nutzer";
+  await setDoc(ref, {
+    uid: user.uid,
+    displayName: name,
+    email: user.email || "",
+    photoURL: user.photoURL || "",
+    createdAt: snap.exists() ? (snap.data().createdAt || serverTimestamp()) : serverTimestamp(),
+    lastLoginAt: serverTimestamp()
+  }, { merge: true });
+}
+async function recordOnlineLogin(user) {
+  if (lastRecordedUid === user.uid) return;
+  lastRecordedUid = user.uid;
+  try {
+    await addDoc(collection(db, "loginEvents"), {
+      uid: user.uid,
+      email: user.email || "",
+      displayName: user.displayName || "",
+      timestamp: serverTimestamp()
+    });
+  } catch (e) {
+    console.warn("Login-Zeitpunkt konnte nicht gespeichert werden:", e);
+    lastRecordedUid = null;
+  }
+}
+function updateProfileGreeting(user) {
+  const name = user.displayName || user.email || "Lernwelt-Nutzer";
+  const greeting = $("profileGreeting");
+  if (greeting) greeting.textContent = "Salam, " + name + "! Schön, dass du weiterlernst.";
+  const learnerName = $("learnerName");
+  if (learnerName && user.displayName && !learnerName.value) learnerName.value = user.displayName;
+}
+window.toggleAuthMode = function() {
+  mode = mode === "login" ? "register" : "login";
+  $("authTitle").textContent = mode === "login" ? "Willkommen zurück!" : "Konto erstellen";
+  $("authIntro").textContent = mode === "login" ? "Melde dich mit deinem Online-Konto an." : "Erstelle dein persönliches Lernkonto.";
+  $("authSubmit").textContent = mode === "login" ? "Anmelden" : "Registrieren";
+  $("authToggle").textContent = mode === "login" ? "Konto erstellen" : "Zur Anmeldung";
+  $("authPassword").value = "";
+  status("");
+};
+window.submitLocalAuth = async function() {
+  const name = $("authName").value.trim();
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  if (!email || password.length < 6 || (mode === "register" && name.length < 2)) {
+    status(mode === "register" ? "Bitte Name, gültige E-Mail-Adresse und Passwort (mindestens 6 Zeichen) eingeben." : "Bitte E-Mail-Adresse und Passwort eingeben.");
+    return;
+  }
+  $("authSubmit").disabled = true;
+  try {
+    let credential;
+    if (mode === "register") {
+      credential = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(credential.user, { displayName: name });
+      await sendEmailVerification(credential.user);
+      status("Konto erstellt. Bitte bestätige zuerst deine E-Mail-Adresse über den Link in deinem Postfach.");
+    } else {
+      credential = await signInWithEmailAndPassword(auth, email, password);
+    }
+    await ensureUserDocument(credential.user, name);
+    await recordOnlineLogin(credential.user);
+    status("Erfolgreich angemeldet.");
+  } catch (e) {
+    status(friendlyError(e));
+  } finally {
+    $("authSubmit").disabled = false;
+  }
+};
+$("googleSignIn")?.addEventListener("click", async () => {
+  const btn = $("googleSignIn");
+  btn.disabled = true;
+  try {
+    const credential = await signInWithPopup(auth, googleProvider);
+    await ensureUserDocument(credential.user);
+    await recordOnlineLogin(credential.user);
+  } catch (e) {
+    status(friendlyError(e));
+  } finally {
+    btn.disabled = false;
+  }
+});
+window.localLogout = async function() {
+  try { await signOut(auth); } catch (e) { console.error(e); }
+  lastRecordedUid = null;
+  showGate(true);
+};
+window.unlockAdmin = async function() {
+  const user = auth.currentUser;
+  const msg = $("adminStatus");
+  const panel = $("adminPanel");
+  if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL || !user.emailVerified) {
+    if (msg) msg.textContent = "Kein Zugriff. Erforderlich ist die bestätigte Admin-E-Mail " + ADMIN_EMAIL + ".";
+    if (panel) panel.hidden = true;
+    return;
+  }
+  if (msg) msg.textContent = "Admin-Daten werden geladen …";
+  try {
+    const usersSnap = await getDocs(query(collection(db, "users"), orderBy("lastLoginAt", "desc"), limit(100)));
+    const usersEl = $("adminUsers");
+    if (usersEl) {
+      usersEl.replaceChildren();
+      if (usersSnap.empty) usersEl.textContent = "Noch keine Benutzer registriert.";
+      usersSnap.forEach(s => {
+        const d = s.data();
+        const p = document.createElement("p");
+        p.className = "small";
+        p.textContent = (d.displayName || "Ohne Namen") + " — " + (d.email || "");
+        usersEl.appendChild(p);
+      });
+    }
+    const logsSnap = await getDocs(query(collection(db, "loginEvents"), orderBy("timestamp", "desc"), limit(100)));
+    const logsEl = $("loginHistory");
+    if (logsEl) {
+      logsEl.replaceChildren();
+      if (logsSnap.empty) logsEl.textContent = "Noch keine Anmeldungen gespeichert.";
+      logsSnap.forEach(s => {
+        const d = s.data();
+        const p = document.createElement("p");
+        p.className = "small";
+        const when = d.timestamp?.toDate ? d.timestamp.toDate().toLocaleString("de-DE") : "Zeit wird verarbeitet";
+        p.textContent = (d.displayName || "Unbekannt") + " (" + (d.email || "") + ") — " + when;
+        logsEl.appendChild(p);
+      });
+    }
+    if (panel) panel.hidden = false;
+    if (msg) msg.textContent = "Admin-Daten geladen. Angezeigt werden maximal 100 Benutzer und 100 Anmeldungen.";
+  } catch (e) {
+    if (msg) msg.textContent = friendlyError(e);
+    if (panel) panel.hidden = true;
+  }
+};
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    showGate(true);
+    return;
+  }
+  try {
+    await ensureUserDocument(user);
+    await recordOnlineLogin(user);
+    showGate(false);
+    updateProfileGreeting(user);
+    const isAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL && user.emailVerified;
+    const adminButton = $("adminRefresh");
+    if (adminButton) adminButton.hidden = !isAdmin;
+    if (!isAdmin && $("adminPanel")) $("adminPanel").hidden = true;
+  } catch (e) {
+    showGate(true);
+    status("Profil konnte nicht geladen werden: " + friendlyError(e));
+  }
+});
+</script>
 
 </body>
 </html>
