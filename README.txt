@@ -25,3 +25,6 @@ Die HTML-Datei liegt zusätzlich separat neben diesem Paket als mahmoud_lernwelt
 
 FIREBASE-ANMELDUNG UND ADMINBEREICH
 Siehe ANLEITUNG_FIREBASE_UND_UPLOAD.txt und firestore.rules.
+
+
+UPDATE v3: Wochen-Duas mit erhaltener Merkliste, animierte Dhikr-Sprungreise mit Perlen-/Band- und 33/100/Unendlich-Modus, 5-Minuten-Gebetserinnerung, Wort-für-Wort-Koran-Audio und feststehender Audio-Leiste unten. Details siehe ANLEITUNG_FIREBASE_UND_UPLOAD.txt.
