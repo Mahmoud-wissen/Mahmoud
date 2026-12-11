@@ -197,10 +197,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-card">
   <div class="auth-mark">🦉📚</div><h1 id="authTitle">Willkommen in Mahmouds Lernwelt</h1>
-  <p id="authIntro">Melde dich mit deinem Online-Konto an oder erstelle ein neues Konto.</p>
+  <p id="authIntro">Melde dich an oder erstelle ein Konto auf diesem Gerät.</p>
   <div id="authLanguageWrap"><label for="authLanguage">🌍 Sprache / اللغة / Language</label><select id="authLanguage" onchange="setAppLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="ar">🇸🇦 العربية</option><option value="en">🇬🇧 English</option></select></div>
   <form id="authForm" onsubmit="event.preventDefault();submitLocalAuth()">
-   <label for="authName">Dein Name</label><input id="authName" autocomplete="name" minlength="2" maxlength="60" required placeholder="Dein Name">
+   <label for="authName" id="authNameLabel" style="display:none">Dein Name</label><input id="authName" autocomplete="name" minlength="2" maxlength="60" placeholder="Dein Name" style="display:none">
    <label for="authEmail">E-Mail-Adresse</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@beispiel.de">
    <label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mindestens 6 Zeichen">
    <div class="auth-actions"><button class="primary" type="submit" id="authSubmit">Anmelden</button><button class="soft" type="button" onclick="toggleAuthMode()" id="authToggle">Konto erstellen</button></div>
@@ -499,7 +499,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
   <div class="panel" style="margin-top:15px">
     <h2>🔐 Administrator-Bereich</h2>
-    <p class="small">Der Administratorzugang ist auf das in den Firestore-Regeln eingetragene Admin-Konto beschränkt. Melde dich mit deiner bestätigten Admin-E-Mail an.</p>
+    <p class="small">Dieser Bereich ist für das bestätigte Admin-Konto Mahmoudalasaad80@gmail.com vorgesehen. Der Zugriff auf Benutzer und Login-Zeitpunkte wird zusätzlich durch Firestore-Sicherheitsregeln geschützt.</p>
     <button class="soft" type="button" id="adminRefresh" hidden onclick="unlockAdmin()">Admin-Daten laden</button>
     <p id="adminStatus" class="small" aria-live="polite"></p>
     <div id="adminPanel" hidden style="margin-top:12px">
@@ -517,7 +517,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 <section id="profileScreen" class="screen">
   <div class="backline"><button onclick="showScreen('homeScreen')">← Start</button><b>Mein Profil</b></div>
-  <div class="panel"><div style="font-size:3rem">🦉</div><h2>Mein Lernprofil</h2><p id="profileGreeting">Du kannst freiwillig ein Profil mit deinem Namen anlegen oder ohne Anmeldung weitermachen.</p><div class="panel" style="background:#f4faf4;box-shadow:none;margin:12px 0"><label for="learnerName"><b>Dein Name</b></label><input id="learnerName" maxlength="30" placeholder="Name für deinen Pokal" style="width:100%;padding:12px;border:1px solid #d5e5d7;border-radius:12px;font:inherit;margin:8px 0"><button class="secondary" onclick="saveLearnerProfile()">Profil freiwillig speichern</button><p class="small">Dein Online-Konto wird über Firebase verwaltet. Lernfortschritt und Pokale bleiben weiterhin zusätzlich lokal in diesem Browser gespeichert. Sichere deinen Lernstand regelmäßig über die Einstellungen.</p></div><div class="barline"><b>🔥 Deine Lernserie</b><b id="profileStreak">0 Tage</b></div><p class="small">Dein Lernfortschritt bleibt auf diesem Gerät gespeichert. Sichere ihn regelmäßig in den Einstellungen.</p><div class="barline"><b>Gelernte Buchstaben</b><b id="profileLetters">0 / 28</b></div><div class="barline"><b>Bestandene Prüfungen</b><b id="profileExams">0</b></div><div class="barline"><b>Lernmodus</b><b id="profileMode">Noch nicht gewählt</b></div><hr style="border:0;border-top:1px solid #e6eee6;margin:17px 0"><h3>🏆 Deine Pokale</h3><p class="small">Pokale werden bei 3, 7, 14 und 30 Lerntagen in Folge freigeschaltet. Auf dem Pokal steht dein Profilname.</p><div id="streakTrophies" class="feature-grid"></div><h3 style="margin-top:18px">🏅 Deine Abzeichen</h3><div id="badges" class="feature-grid"></div><button class="soft" style="margin-top:15px" onclick="resetProgress()">Fortschritt zurücksetzen</button> <button class="soft" style="margin-top:15px" onclick="localLogout()">Abmelden</button></div>
+  <div class="panel"><div style="font-size:3rem">🦉</div><h2>Mein Lernprofil</h2><p id="profileGreeting">Du kannst freiwillig ein Profil mit deinem Namen anlegen oder ohne Anmeldung weitermachen.</p><div class="panel" style="background:#f4faf4;box-shadow:none;margin:12px 0"><label for="learnerName"><b>Dein Name</b></label><input id="learnerName" maxlength="30" placeholder="Name für deinen Pokal" style="width:100%;padding:12px;border:1px solid #d5e5d7;border-radius:12px;font:inherit;margin:8px 0"><button class="secondary" onclick="saveLearnerProfile()">Profil freiwillig speichern</button><p class="small">Info: Das ist ein lokales Profil auf diesem Gerät, kein Online-Konto. Es ist keine E-Mail oder Passwort nötig. Ohne Profil kannst du die Lernwelt genauso benutzen.</p></div><div class="barline"><b>🔥 Deine Lernserie</b><b id="profileStreak">0 Tage</b></div><p class="small">Dein Lernfortschritt bleibt auf diesem Gerät gespeichert. Sichere ihn regelmäßig in den Einstellungen.</p><div class="barline"><b>Gelernte Buchstaben</b><b id="profileLetters">0 / 28</b></div><div class="barline"><b>Bestandene Prüfungen</b><b id="profileExams">0</b></div><div class="barline"><b>Lernmodus</b><b id="profileMode">Noch nicht gewählt</b></div><hr style="border:0;border-top:1px solid #e6eee6;margin:17px 0"><h3>🏆 Deine Pokale</h3><p class="small">Pokale werden bei 3, 7, 14 und 30 Lerntagen in Folge freigeschaltet. Auf dem Pokal steht dein Profilname.</p><div id="streakTrophies" class="feature-grid"></div><h3 style="margin-top:18px">🏅 Deine Abzeichen</h3><div id="badges" class="feature-grid"></div><button class="soft" style="margin-top:15px" onclick="resetProgress()">Fortschritt zurücksetzen</button> <button class="soft" style="margin-top:15px" onclick="localLogout()">Abmelden</button></div>
 </section>
 </main>
 
@@ -1136,18 +1136,13 @@ function showTartilComparison(){
  const note=document.createElement('p');note.textContent='Grobe Wortübereinstimmung: '+pct+' %. Das ist nur eine technische Orientierung – keine Tajwīd- oder Aussprachebewertung.';document.getElementById('tartilResult').append(note);
 }
 
+// Die Anmeldung und Admin-Verwaltung werden weiter unten über Firebase Authentication/Firestore gesteuert.
 let authMode='login';
-function toggleAuthMode(){authMode=authMode==='login'?'register':'login';document.getElementById('authTitle').textContent=authMode==='login'?'Willkommen zurück!':'Konto erstellen';document.getElementById('authIntro').textContent=authMode==='login'?'Melde dich mit deinem lokalen Konto an.':'Erstelle dein Lernkonto auf diesem Gerät.';document.getElementById('authSubmit').textContent=authMode==='login'?'Anmelden':'Registrieren';document.getElementById('authToggle').textContent=authMode==='login'?'Konto erstellen':'Zur Anmeldung';document.getElementById('authPassword').value='';document.getElementById('authStatus').textContent='';}
-async function passwordDigest(password,salt){const data=new TextEncoder().encode(salt+'|'+password);if(!crypto?.subtle)throw new Error('Dein Browser unterstützt die sichere lokale Passwortprüfung nicht. Öffne die Lernwelt über HTTPS oder einen lokalen Webserver.');const hash=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function submitLocalAuth(){const name=document.getElementById('authName').value.trim(),password=document.getElementById('authPassword').value,status=document.getElementById('authStatus');if(name.length<2||password.length<8){status.textContent='Bitte gib einen Benutzernamen und ein Passwort mit mindestens 8 Zeichen ein.';return}try{const key='mahmoud_localAccount',saved=JSON.parse(localStorage.getItem(key)||'null');if(authMode==='register'){if(saved){status.textContent='Auf diesem Gerät gibt es bereits ein Konto. Melde dich bitte an.';return}const salt=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();const hash=await passwordDigest(password,salt);localStorage.setItem(key,JSON.stringify({name,salt,hash}));localStorage.setItem('mahmoud_session','1');localStorage.setItem('mahmoud_userName',name);recordLogin(name);document.getElementById('authStatus').textContent='Konto erstellt!';}else{if(!saved){status.textContent='Noch kein Konto vorhanden. Tippe auf „Konto erstellen“. ';return}const hash=await passwordDigest(password,saved.salt);if(name.toLowerCase()!==saved.name.toLowerCase()||hash!==saved.hash){status.textContent='Benutzername oder Passwort stimmt nicht.';return}localStorage.setItem('mahmoud_session','1');localStorage.setItem('mahmoud_userName',saved.name);recordLogin(saved.name);}document.getElementById('authGate').style.display='none';document.body.style.overflow='';const welcome=document.getElementById('profileGreeting');if(welcome)welcome.textContent='Salam, '+(localStorage.getItem('mahmoud_userName')||name)+'! Schön, dass du weiterlernst.';}catch(e){status.textContent=e.message||'Anmeldung fehlgeschlagen.'}}
-// Kein Admin-Geheimnis im Frontend hinterlegen. Serverseitige Authentifizierung ist erforderlich.
-function recordLogin(name){const key='mahmoud_loginHistory';const logs=JSON.parse(localStorage.getItem(key)||'[]');logs.push({name,at:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(logs.slice(-200)));}
-function unlockAdmin(){const status=document.getElementById('adminStatus');if(status)status.textContent='Der Admin-Zugang ist aus Sicherheitsgründen deaktiviert, bis eine serverseitige Anmeldung eingerichtet ist.';}
-function renderLoginHistory(){const el=document.getElementById('loginHistory');if(!el)return;const logs=JSON.parse(localStorage.getItem('mahmoud_loginHistory')||'[]');el.innerHTML=logs.length?logs.slice().reverse().map(x=>'<p class="small">'+escapeHtml(x.name)+' – '+escapeHtml(x.at)+'</p>').join(''):'<p class="small">Noch keine Anmeldungen gespeichert.</p>';}
-function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function clearLoginHistory(){localStorage.removeItem('mahmoud_loginHistory');renderLoginHistory();}
-function localLogout(){localStorage.removeItem('mahmoud_session');location.reload()}
-
+function toggleAuthMode(){ /* wird vom Firebase-Modul gesetzt */ }
+function submitLocalAuth(){ /* wird vom Firebase-Modul gesetzt */ }
+function unlockAdmin(){ /* wird vom Firebase-Modul gesetzt */ }
+function localLogout(){ /* wird vom Firebase-Modul gesetzt */ }
+function clearLoginHistory(){ /* Login-Daten sind serverseitig geschützt */ }
 function applyAppearance(){const theme=localStorage.getItem('mahmoud_theme')||'light';const size=localStorage.getItem('mahmoud_text_size')||'normal';document.body.classList.toggle('theme-dark',theme==='dark');document.body.classList.toggle('large-text',size==='large');document.body.classList.toggle('larger-text',size==='larger');const b=document.getElementById('themeToggle');if(b)b.textContent=theme==='dark'?'☀️ Helles Design aktivieren':'🌙 Dunkles Design aktivieren';}
 function toggleTheme(){localStorage.setItem('mahmoud_theme',(localStorage.getItem('mahmoud_theme')||'light')==='dark'?'light':'dark');applyAppearance();}
 function changeTextSize(dir){const levels=['normal','large','larger'];let i=levels.indexOf(localStorage.getItem('mahmoud_text_size')||'normal');i=Math.max(0,Math.min(2,i+dir));localStorage.setItem('mahmoud_text_size',levels[i]);applyAppearance();const el=document.getElementById('appearanceStatus');if(el)el.textContent='Textgröße: '+(i===0?'normal':i===1?'groß':'sehr groß')+'.';}
@@ -1184,7 +1179,8 @@ window.addEventListener('beforeinstallprompt', event => {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
-  createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut, sendEmailVerification
+  createUserWithEmailAndPassword, updateProfile, onAuthStateChanged,
+  signOut, sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore, doc, setDoc, getDoc, collection, addDoc, serverTimestamp,
@@ -1209,9 +1205,12 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 let mode = "login";
 let lastRecordedUid = null;
+const $ = id => document.getElementById(id);
 
-const $ = (id) => document.getElementById(id);
-function status(message) { const el = $("authStatus"); if (el) el.textContent = message; }
+function setStatus(message) {
+  const el = $("authStatus");
+  if (el) el.textContent = message;
+}
 function showGate(show) {
   const gate = $("authGate");
   if (gate) gate.style.display = show ? "flex" : "none";
@@ -1224,8 +1223,8 @@ function friendlyError(error) {
     "auth/weak-password": "Das Passwort muss mindestens 6 Zeichen lang sein.",
     "auth/invalid-credential": "E-Mail-Adresse oder Passwort ist nicht richtig.",
     "auth/popup-closed-by-user": "Das Google-Anmeldefenster wurde geschlossen.",
-    "auth/unauthorized-domain": "Diese Website ist in Firebase noch nicht als autorisierte Domain eingetragen.",
-    "permission-denied": "Firebase hat den Zugriff verweigert. Prüfe, ob die Firestore-Regeln veröffentlicht wurden.",
+    "auth/unauthorized-domain": "mahmoud-wissen.github.io muss in Firebase unter Authorized domains eingetragen werden.",
+    "permission-denied": "Firestore hat den Zugriff verweigert. Bitte veröffentliche die Datei firestore.rules in Firebase.",
     "unavailable": "Firebase ist gerade nicht erreichbar. Prüfe deine Internetverbindung."
   };
   return messages[error?.code] || error?.message || "Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
@@ -1253,9 +1252,9 @@ async function recordOnlineLogin(user) {
       displayName: user.displayName || "",
       timestamp: serverTimestamp()
     });
-  } catch (e) {
-    console.warn("Login-Zeitpunkt konnte nicht gespeichert werden:", e);
+  } catch (error) {
     lastRecordedUid = null;
+    throw error;
   }
 }
 function updateProfileGreeting(user) {
@@ -1265,21 +1264,35 @@ function updateProfileGreeting(user) {
   const learnerName = $("learnerName");
   if (learnerName && user.displayName && !learnerName.value) learnerName.value = user.displayName;
 }
-window.toggleAuthMode = function() {
-  mode = mode === "login" ? "register" : "login";
+function updateAuthMode() {
+  const nameInput = $("authName");
+  const nameLabel = $("authNameLabel");
+  if (nameInput) {
+    nameInput.style.display = mode === "register" ? "" : "none";
+    nameInput.required = mode === "register";
+  }
+  if (nameLabel) nameLabel.style.display = mode === "register" ? "" : "none";
   $("authTitle").textContent = mode === "login" ? "Willkommen zurück!" : "Konto erstellen";
-  $("authIntro").textContent = mode === "login" ? "Melde dich mit deinem Online-Konto an." : "Erstelle dein persönliches Lernkonto.";
+  $("authIntro").textContent = mode === "login"
+    ? "Melde dich mit deinem Online-Konto an."
+    : "Erstelle dein persönliches Lernkonto.";
   $("authSubmit").textContent = mode === "login" ? "Anmelden" : "Registrieren";
   $("authToggle").textContent = mode === "login" ? "Konto erstellen" : "Zur Anmeldung";
+}
+window.toggleAuthMode = function() {
+  mode = mode === "login" ? "register" : "login";
+  updateAuthMode();
   $("authPassword").value = "";
-  status("");
+  setStatus("");
 };
 window.submitLocalAuth = async function() {
   const name = $("authName").value.trim();
   const email = $("authEmail").value.trim();
   const password = $("authPassword").value;
   if (!email || password.length < 6 || (mode === "register" && name.length < 2)) {
-    status(mode === "register" ? "Bitte Name, gültige E-Mail-Adresse und Passwort (mindestens 6 Zeichen) eingeben." : "Bitte E-Mail-Adresse und Passwort eingeben.");
+    setStatus(mode === "register"
+      ? "Bitte Name, gültige E-Mail-Adresse und Passwort (mindestens 6 Zeichen) eingeben."
+      : "Bitte E-Mail-Adresse und Passwort eingeben.");
     return;
   }
   $("authSubmit").disabled = true;
@@ -1289,58 +1302,73 @@ window.submitLocalAuth = async function() {
       credential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(credential.user, { displayName: name });
       await sendEmailVerification(credential.user);
-      status("Konto erstellt. Bitte bestätige zuerst deine E-Mail-Adresse über den Link in deinem Postfach.");
+      setStatus("Konto erstellt. Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.");
     } else {
       credential = await signInWithEmailAndPassword(auth, email, password);
     }
-    await ensureUserDocument(credential.user, name);
-    await recordOnlineLogin(credential.user);
-    status("Erfolgreich angemeldet.");
-  } catch (e) {
-    status(friendlyError(e));
+    await ensureUserDocument(credential.user, name || undefined);
+  } catch (error) {
+    setStatus(friendlyError(error));
   } finally {
     $("authSubmit").disabled = false;
   }
 };
 $("googleSignIn")?.addEventListener("click", async () => {
-  const btn = $("googleSignIn");
-  btn.disabled = true;
+  const button = $("googleSignIn");
+  button.disabled = true;
   try {
     const credential = await signInWithPopup(auth, googleProvider);
     await ensureUserDocument(credential.user);
-    await recordOnlineLogin(credential.user);
-  } catch (e) {
-    status(friendlyError(e));
+  } catch (error) {
+    setStatus(friendlyError(error));
   } finally {
-    btn.disabled = false;
+    button.disabled = false;
   }
 });
 window.localLogout = async function() {
-  try { await signOut(auth); } catch (e) { console.error(e); }
-  lastRecordedUid = null;
-  showGate(true);
+  try {
+    await signOut(auth);
+    lastRecordedUid = null;
+    showGate(true);
+  } catch (error) {
+    console.error(error);
+  }
 };
 window.unlockAdmin = async function() {
-  const user = auth.currentUser;
-  const msg = $("adminStatus");
+  let user = auth.currentUser;
+  const message = $("adminStatus");
   const panel = $("adminPanel");
-  if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL || !user.emailVerified) {
-    if (msg) msg.textContent = "Kein Zugriff. Erforderlich ist die bestätigte Admin-E-Mail " + ADMIN_EMAIL + ".";
+  if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+    if (message) message.textContent = "Kein Zugriff. Bitte melde dich mit " + ADMIN_EMAIL + " an.";
     if (panel) panel.hidden = true;
     return;
   }
-  if (msg) msg.textContent = "Admin-Daten werden geladen …";
+  try {
+    await user.reload();
+    user = auth.currentUser;
+    await user.getIdToken(true);
+  } catch (error) {
+    if (message) message.textContent = "Admin-Konto konnte nicht aktualisiert werden: " + friendlyError(error);
+    if (panel) panel.hidden = true;
+    return;
+  }
+  if (!user.emailVerified) {
+    if (message) message.textContent = "Admin-Konto erkannt. Bitte bestätige zuerst " + ADMIN_EMAIL + " und klicke danach erneut auf „Admin-Daten laden“.";
+    if (panel) panel.hidden = true;
+    return;
+  }
+  if (message) message.textContent = "Admin-Daten werden geladen …";
   try {
     const usersSnap = await getDocs(query(collection(db, "users"), orderBy("lastLoginAt", "desc"), limit(100)));
     const usersEl = $("adminUsers");
     if (usersEl) {
       usersEl.replaceChildren();
       if (usersSnap.empty) usersEl.textContent = "Noch keine Benutzer registriert.";
-      usersSnap.forEach(s => {
-        const d = s.data();
+      usersSnap.forEach(item => {
+        const data = item.data();
         const p = document.createElement("p");
         p.className = "small";
-        p.textContent = (d.displayName || "Ohne Namen") + " — " + (d.email || "");
+        p.textContent = (data.displayName || "Ohne Namen") + " — " + (data.email || "");
         usersEl.appendChild(p);
       });
     }
@@ -1349,19 +1377,19 @@ window.unlockAdmin = async function() {
     if (logsEl) {
       logsEl.replaceChildren();
       if (logsSnap.empty) logsEl.textContent = "Noch keine Anmeldungen gespeichert.";
-      logsSnap.forEach(s => {
-        const d = s.data();
+      logsSnap.forEach(item => {
+        const data = item.data();
         const p = document.createElement("p");
         p.className = "small";
-        const when = d.timestamp?.toDate ? d.timestamp.toDate().toLocaleString("de-DE") : "Zeit wird verarbeitet";
-        p.textContent = (d.displayName || "Unbekannt") + " (" + (d.email || "") + ") — " + when;
+        const when = data.timestamp?.toDate ? data.timestamp.toDate().toLocaleString("de-DE") : "Zeit wird verarbeitet";
+        p.textContent = (data.displayName || "Unbekannt") + " (" + (data.email || "") + ") — " + when;
         logsEl.appendChild(p);
       });
     }
     if (panel) panel.hidden = false;
-    if (msg) msg.textContent = "Admin-Daten geladen. Angezeigt werden maximal 100 Benutzer und 100 Anmeldungen.";
-  } catch (e) {
-    if (msg) msg.textContent = friendlyError(e);
+    if (message) message.textContent = "Admin-Daten geladen. Angezeigt werden maximal 100 Benutzer und 100 Anmeldungen.";
+  } catch (error) {
+    if (message) message.textContent = friendlyError(error);
     if (panel) panel.hidden = true;
   }
 };
@@ -1375,15 +1403,19 @@ onAuthStateChanged(auth, async user => {
     await recordOnlineLogin(user);
     showGate(false);
     updateProfileGreeting(user);
-    const isAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL && user.emailVerified;
+    const isAdminAccount = (user.email || "").toLowerCase() === ADMIN_EMAIL;
     const adminButton = $("adminRefresh");
-    if (adminButton) adminButton.hidden = !isAdmin;
-    if (!isAdmin && $("adminPanel")) $("adminPanel").hidden = true;
-  } catch (e) {
+    if (adminButton) adminButton.hidden = !isAdminAccount;
+    if (isAdminAccount && !user.emailVerified && $("adminStatus")) {
+      $("adminStatus").textContent = "Dein Admin-Konto wurde erkannt. Bestätige deine E-Mail-Adresse und klicke danach auf „Admin-Daten laden“.";
+    }
+    if (!isAdminAccount && $("adminPanel")) $("adminPanel").hidden = true;
+  } catch (error) {
     showGate(true);
-    status("Profil konnte nicht geladen werden: " + friendlyError(e));
+    setStatus("Firebase-Profil konnte nicht geladen werden: " + friendlyError(error));
   }
 });
+updateAuthMode();
 </script>
 
 </body>

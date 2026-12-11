@@ -23,6 +23,5 @@ DIE ORIGINALE EINZELDATEI
 Die HTML-Datei liegt zusätzlich separat neben diesem Paket als mahmoud_lernwelt_ultimate_verbessert.html.
 
 
-NEUE FIREBASE-VERSION
+FIREBASE-ANMELDUNG UND ADMINBEREICH
 Siehe ANLEITUNG_FIREBASE_UND_UPLOAD.txt und firestore.rules.
-Firebase Authentication und Firestore muessen zuerst in der Firebase Console aktiviert werden.
