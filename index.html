@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#174d3b">
 <meta name="description" content="Mahmoud Lernwelt – eine interaktive Lernwelt für Arabisch, Qur’an, Duas und Gebet.">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Mahmoud Lernwelt">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mahmoud Lernwelt">
@@ -1320,18 +1321,55 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 <script>
-// PWA: Offline-Grundgeruest und Installation auf unterstützten Geräten
+// Mahmoud Lernwelt als installierbare Web-App (PWA)
+let deferredInstallPrompt = null;
+let installButton = null;
+function isAppInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function getInstallHelp() {
+  const ua = navigator.userAgent || '';
+  if (/iphone|ipad|ipod/i.test(ua)) return 'So installierst du die Lernwelt auf iPhone/iPad:\n1. Öffne diese Website in Safari.\n2. Tippe auf „Teilen“ (das Quadrat mit Pfeil nach oben).\n3. Wähle „Zum Home-Bildschirm“.\n4. Tippe auf „Hinzufügen“. Danach findest du Mahmoud Lernwelt wie eine App auf deinem Startbildschirm.';
+  if (/android/i.test(ua)) return 'So installierst du die Lernwelt auf Android:\n1. Öffne diese Website in Chrome.\n2. Tippe auf „App installieren“ oder im Menü auf „App installieren“ / „Zum Startbildschirm hinzufügen“.\n3. Bestätige „Installieren“. Danach findest du Mahmoud Lernwelt bei deinen Apps.';
+  return 'So installierst du die Lernwelt auf diesem Gerät:\nÖffne die Website in Chrome oder Edge und wähle im Browser-Menü „App installieren“ oder „Diese Seite als App installieren“. Auf unterstützten Geräten kannst du auch das Installationssymbol in der Adressleiste verwenden.';
+}
+function showInstallButton() {
+  if (isAppInstalled() || installButton || !document.body) return;
+  installButton = document.createElement('button');
+  installButton.id = 'pwaInstallButton';
+  installButton.type = 'button';
+  installButton.textContent = '📲 Als App installieren';
+  installButton.setAttribute('aria-label', 'Mahmoud Lernwelt als App installieren');
+  installButton.style.cssText = 'position:fixed;right:12px;bottom:94px;z-index:30;background:#ffcf67;color:#3d361d;border:2px solid #fff;border-radius:16px;padding:12px 15px;font-weight:900;box-shadow:0 5px 16px #173c2b40;max-width:calc(100vw - 24px)';
+  installButton.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') installButton.textContent = '✅ App wird installiert';
+      } catch (e) { console.warn('Installationsdialog konnte nicht geöffnet werden:', e); }
+      deferredInstallPrompt = null;
+    } else {
+      alert(getInstallHelp());
+    }
+  });
+  document.body.appendChild(installButton);
+}
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service Worker konnte nicht registriert werden:', err)));
 }
-let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault(); deferredInstallPrompt = event;
-  if (document.getElementById('pwaInstallButton')) return;
-  const b=document.createElement('button'); b.id='pwaInstallButton'; b.textContent='📲 App installieren';
-  b.style.cssText='position:fixed;right:14px;top:76px;z-index:30;background:#ffcf67;color:#3d361d;border:0;border-radius:14px;padding:11px 14px;font-weight:900;box-shadow:0 4px 14px #173c2b33';
-  b.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.remove();}); document.body.appendChild(b);
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  showInstallButton();
 });
+window.addEventListener('appinstalled', () => {
+  if (installButton) installButton.remove();
+  installButton = null;
+  deferredInstallPrompt = null;
+});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallButton);
+else showInstallButton();
 </script>
 
 <script type="module">

@@ -28,3 +28,6 @@ Siehe ANLEITUNG_FIREBASE_UND_UPLOAD.txt und firestore.rules.
 
 
 UPDATE v3: Wochen-Duas mit erhaltener Merkliste, animierte Dhikr-Sprungreise mit Perlen-/Band- und 33/100/Unendlich-Modus, 5-Minuten-Gebetserinnerung, Wort-für-Wort-Koran-Audio und feststehender Audio-Leiste unten. Details siehe ANLEITUNG_FIREBASE_UND_UPLOAD.txt.
+
+
+PWA-Update: Die Lernwelt zeigt jetzt einen sichtbaren „Als App installieren“-Knopf. Android/Chrome/Edge können den nativen Installationsdialog öffnen; iPhone/iPad erhalten die Anleitung für Safari > Teilen > Zum Home-Bildschirm. Siehe WEBAPP_INSTALLIEREN.txt.

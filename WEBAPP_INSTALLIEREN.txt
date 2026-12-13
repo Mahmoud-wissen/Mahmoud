@@ -1,0 +1,23 @@
+MAHMOUD LERNWELT – ALS WEB-APP INSTALLIEREN
+
+Die Website ist als Progressive Web App (PWA) vorbereitet. Sie kann von der veröffentlichten HTTPS-Website auf unterstützten Geräten wie eine App installiert werden. Eine separate APK-Datei wird damit nicht erstellt.
+
+ANDROID (Chrome):
+1. Öffne https://mahmoud-wissen.github.io/Mahmoud/ in Chrome.
+2. Tippe auf „📲 Als App installieren“ oder im Chrome-Menü auf „App installieren“ / „Zum Startbildschirm hinzufügen“.
+3. Bestätige die Installation. Das App-Symbol erscheint auf dem Startbildschirm bzw. in der App-Liste.
+
+IPHONE / IPAD (Safari):
+1. Öffne die Website in Safari.
+2. Tippe auf „Teilen“.
+3. Wähle „Zum Home-Bildschirm“.
+4. Tippe auf „Hinzufügen“.
+
+WINDOWS / MAC / CHROMEBOOK:
+Öffne die Website in Chrome oder Edge und wähle „App installieren“ im Browser-Menü bzw. das Installationssymbol in der Adressleiste.
+
+WICHTIG:
+- Die Installation ist erst möglich, nachdem diese Dateien auf GitHub Pages hochgeladen und die Website veröffentlicht wurden.
+- Die Website muss über HTTPS geöffnet werden.
+- Dies ist eine installierbare Web-App (PWA), kein APK-Download aus einem App-Store.
+- Offline-Verfügbarkeit ist auf die vom Service Worker gespeicherten Dateien und Inhalte begrenzt; Funktionen mit Firebase oder externen Audioquellen benötigen Internet.
