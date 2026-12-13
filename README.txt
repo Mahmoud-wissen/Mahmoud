@@ -1,33 +1,22 @@
-MAHMOUD LERNWELT – WEBSEITE & INSTALLIERBARE APP
+MAHMOUD LERNWELT – ANDROID BUILD
 
-DATEIEN
-- index.html: die Website / App
-- manifest.webmanifest: App-Name und Installationsdaten
-- service-worker.js: Offline-Grundgerüst für die App-Oberfläche
-- icons/: App-Symbole für Android und iPhone
+Was enthalten ist:
+- Die aktualisierte Lernwelt-Weboberfläche unter www/index.html.
+- Fester Qur'an-Player am unteren Bildschirmrand mit Play/Pause und Stopp.
+- Android-Projektvorlage mit Capacitor. Die Oberfläche wird lokal in der Android-App geladen; sie öffnet nicht einfach Chrome.
+- GitHub Actions Workflow zum Erstellen einer APK.
+- Offline-App-Shell (Startseite/HTML/Manifest wird lokal mitgeliefert und gecacht).
 
-SO ÖFFNEST DU DIE WEBSITE
-Lade den gesamten Ordner auf einen Webhost hoch, der HTTPS unterstützt. Die Startseite ist index.html. Alle Dateien und Ordner müssen zusammenbleiben.
+SO ERHÄLTST DU DIE APK:
+1. Lade den Inhalt dieses ZIP in das Hauptverzeichnis des GitHub-Repositories Mahmoud-wissen/Mahmoud hoch (Ordnerstruktur beibehalten).
+2. Öffne im Repository den Reiter Actions.
+3. Wähle „Build Mahmoud Lernwelt APK“ und klicke „Run workflow“ (oder warte auf den automatischen Build nach einem Push auf main/master).
+4. Nach erfolgreichem Build öffne den abgeschlossenen Workflow-Lauf und lade unter Artifacts „Mahmoud-Lernwelt-APK“ herunter.
+5. Entpacke das Artifact und installiere app-debug.apk auf Android. Android kann vor der Installation die Erlaubnis für Apps aus dieser Quelle verlangen.
 
-INSTALLATION
-- Android/Chrome: Website öffnen und „App installieren“ wählen (wenn der Browser es anbietet).
-- iPhone/iPad: in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
-
-WICHTIG
-Die installierbare Web-App benötigt eine HTTPS-Adresse (oder localhost zum Testen). Der Service Worker speichert die App-Oberfläche für einen späteren Aufruf. Qur’an-Audio, Gebetszeiten und andere externe Inhalte benötigen weiterhin eine Internetverbindung.
-
-GOOGLE PLAY / APP STORE
-Diese Version ist eine installierbare Web-App (PWA), noch kein veröffentlichter Store-Eintrag. Für Google Play kann sie z. B. mit einem vertrauenswürdigen TWA-Verfahren verpackt werden; für Apple ist ein iOS-App-Projekt bzw. eine geeignete Web-App-Einreichung nötig. Entwicklerkonten, Store-Materialien, Datenschutzangaben und die Prüfung durch die Stores bleiben erforderlich.
-
-DIE ORIGINALE EINZELDATEI
-Die HTML-Datei liegt zusätzlich separat neben diesem Paket als mahmoud_lernwelt_ultimate_verbessert.html.
-
-
-FIREBASE-ANMELDUNG UND ADMINBEREICH
-Siehe ANLEITUNG_FIREBASE_UND_UPLOAD.txt und firestore.rules.
-
-
-UPDATE v3: Wochen-Duas mit erhaltener Merkliste, animierte Dhikr-Sprungreise mit Perlen-/Band- und 33/100/Unendlich-Modus, 5-Minuten-Gebetserinnerung, Wort-für-Wort-Koran-Audio und feststehender Audio-Leiste unten. Details siehe ANLEITUNG_FIREBASE_UND_UPLOAD.txt.
-
-
-PWA-Update: Die Lernwelt zeigt jetzt einen sichtbaren „Als App installieren“-Knopf. Android/Chrome/Edge können den nativen Installationsdialog öffnen; iPhone/iPad erhalten die Anleitung für Safari > Teilen > Zum Home-Bildschirm. Siehe WEBAPP_INSTALLIEREN.txt.
+WICHTIG:
+- Dies ist eine Android-Buildvorlage, noch keine fertige APK. In dieser Arbeitsumgebung ist kein Android SDK/Gradle installiert; deshalb konnte hier keine APK kompiliert oder getestet werden.
+- Der GitHub-Workflow muss erfolgreich laufen, bevor eine APK existiert.
+- Die Oberfläche und der App-Shell-Cache sind lokal enthalten. Qur'an-Audio, Firebase/Google-Anmeldung und andere Online-Dienste benötigen weiterhin Internet; Audio wird nicht vollständig vorab offline gespeichert.
+- Für eine Veröffentlichung im Play Store braucht es später einen signierten Release-Build (AAB/APK) und passende Schlüssel. Die hier erzeugte Debug-APK ist zum Testen.
+- Die Live-Webseite wurde nicht automatisch geändert oder veröffentlicht.

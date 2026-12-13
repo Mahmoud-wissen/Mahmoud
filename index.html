@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#174d3b">
 <meta name="description" content="Mahmoud Lernwelt – eine interaktive Lernwelt für Arabisch, Qur’an, Duas und Gebet.">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="Mahmoud Lernwelt">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mahmoud Lernwelt">
@@ -32,9 +31,9 @@ main{max-width:1120px;margin:auto;padding:22px 18px 100px}.hero{background:linea
 
 
 /* Qur'an-Bereich – zusätzlich zu allen vorhandenen Lerninhalten */
-.quran-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}.quran-controls label{display:flex;flex-direction:column;gap:6px;font-weight:800}.quran-controls select{width:100%;padding:12px;border:1px solid #d5e5d7;border-radius:12px;background:#fff;color:var(--ink);font:inherit}.quran-ayah{background:#fff;border:1px solid #e4eee5;border-radius:16px;padding:15px;margin:12px 0}.quran-arabic{font-family:serif;font-size:1.8rem;line-height:2.1;text-align:right;direction:rtl;margin:6px 0 12px}.quran-translation{font-size:1rem;line-height:1.7}.quran-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:.85rem}.quran-audio{width:100%;margin-top:10px}.quran-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.quran-actions button{border-radius:12px;padding:10px 14px;font-weight:800;background:#e8f3e9;color:#23563d}
+.quran-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}.quran-controls label{display:flex;flex-direction:column;gap:6px;font-weight:800}.quran-controls select{width:100%;padding:12px;border:1px solid #d5e5d7;border-radius:12px;background:#fff;color:var(--ink);font:inherit}.quran-ayah{background:#fff;border:1px solid #e4eee5;border-radius:16px;padding:15px;margin:12px 0;scroll-margin-top:88px}.quran-ayah.quran-active-ayah{border:2px solid #3b9866;background:#f2fbf4;box-shadow:0 0 0 3px #3b986622}.quran-arabic{font-family:serif;font-size:1.8rem;line-height:2.1;text-align:right;direction:rtl;margin:6px 0 12px}.quran-translation{font-size:1rem;line-height:1.7}.quran-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:.85rem}.quran-audio{width:100%;margin-top:10px}.quran-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.quran-actions button{border-radius:12px;padding:10px 14px;font-weight:800;background:#e8f3e9;color:#23563d}
 
-.learning-list{padding-left:24px;line-height:1.7}.learning-list li{margin:8px 0}.prophet-story{line-height:1.75;margin-top:18px}.prophet-story h3{margin-bottom:6px}.prophet-story .arabic{font-size:1.5rem;text-align:right;direction:rtl}.prophet-story p{margin:10px 0}.quran-controls select{width:100%;padding:10px;border:1px solid #d5e4d7;border-radius:12px;background:white;margin:6px 0 12px}.quran-controls label{display:block;font-weight:700}.quran-actions{display:flex;gap:8px;flex-wrap:wrap}.quran-actions button{background:var(--green);color:white;border-radius:12px;padding:10px 14px;font-weight:800}.quran-ayah{padding:14px 0;border-bottom:1px solid #e6eee6}.quran-arabic{font-size:1.8rem;line-height:2;text-align:right;direction:rtl}.quran-translation{font-size:1.05rem;line-height:1.7}.quran-word{font:inherit;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:inherit;color:#174d3b;background:#eaf5eb;border:1px solid #d5e8d7;border-radius:8px;padding:0 4px;margin:2px;cursor:pointer}.quran-word:focus,.quran-word:hover{background:#d2eed8;outline:2px solid #65a77b}.quran-word:active{transform:scale(.97)}.quran-word.is-playing{background:#b8e4c2;outline:2px solid #3b8b5b}.quran-audio{width:100%;margin-top:8px}.quran-meta{font-size:.8rem;color:var(--muted);font-weight:800}.race-hud{font-weight:900}.race-car{font-size:2rem} \n
+.learning-list{padding-left:24px;line-height:1.7}.learning-list li{margin:8px 0}.prophet-story{line-height:1.75;margin-top:18px}.prophet-story h3{margin-bottom:6px}.prophet-story .arabic{font-size:1.5rem;text-align:right;direction:rtl}.prophet-story p{margin:10px 0}.quran-controls select{width:100%;padding:10px;border:1px solid #d5e4d7;border-radius:12px;background:white;margin:6px 0 12px}.quran-controls label{display:block;font-weight:700}.quran-actions{display:flex;gap:8px;flex-wrap:wrap}.quran-actions button{background:var(--green);color:white;border-radius:12px;padding:10px 14px;font-weight:800}.quran-ayah{padding:14px 0;border-bottom:1px solid #e6eee6}.quran-arabic{font-size:1.8rem;line-height:2;text-align:right;direction:rtl}.quran-translation{font-size:1.05rem;line-height:1.7}.quran-word{font:inherit;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:inherit;color:#174d3b;background:#eaf5eb;border:1px solid #d5e8d7;border-radius:8px;padding:0 4px;margin:2px;cursor:pointer}.quran-word:focus,.quran-word:hover{background:#d2eed8;outline:2px solid #65a77b}.quran-word:active{transform:scale(.97)}.quran-audio{width:100%;margin-top:8px}.quran-meta{font-size:.8rem;color:var(--muted);font-weight:800}.race-hud{font-weight:900}.race-car{font-size:2rem} \n
 /* Digital Tasbih – inspiriert vom eingesendeten Video */
 .tasbih-stage{--bead:#d9a85d;--glow:#f4c66e;--stage1:#21170d;--stage2:#493018;background:radial-gradient(ellipse at 50% 75%,#9b7955 0,#57402b 22%,transparent 48%),radial-gradient(circle at 15% 20%,#ffffff12 0 2px,transparent 3px),linear-gradient(145deg,var(--stage1),var(--stage2));color:#fff;border-radius:24px;padding:20px 14px 18px;overflow:hidden;position:relative;box-shadow:0 15px 32px #21170d30;margin:14px 0}
 .tasbih-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#ffffff14 1px,transparent 2px);background-size:35px 35px;opacity:.8;pointer-events:none}
@@ -192,35 +191,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
-/* Erweiterungen: Wochen-Duas, Sprung-Dhikr und feststehender Koran-Player */
-.dua-week-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.dua-week-controls button[aria-pressed="true"]{background:var(--green);color:#fff}
-.dua-week-note{background:#edf7ef;border-left:4px solid #3b8b5b;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:.9rem}
-#quranMainAudio{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:9999;width:min(94vw,720px);padding:8px;background:#fff;border:1px solid #cbdccc;border-radius:16px;box-shadow:0 10px 34px #102b1d38}
-#quranMainAudio:not([src]){display:none}
-.tasbih-stage.mode-jump{background:linear-gradient(180deg,#7fc7ef 0%,#d7f0ff 48%,#8bcf8d 100%);color:#143c32;min-height:380px}
-.tasbih-stage.mode-jump:before{background-image:radial-gradient(circle,#fff9 1px,transparent 2px);opacity:.35}
-.tasbih-stage.mode-jump .tasbih-ar,.tasbih-stage.mode-jump .tasbih-number{color:#fff;text-shadow:0 2px 8px #315c7c,0 0 16px #fff}
-.tasbih-stage.mode-jump .tasbih-latin{color:#174a39}
-.tasbih-stage.mode-jump .tasbih-meaning{color:#285a49}
-.tasbih-jump-scene{display:none;position:relative;height:112px;margin:6px auto 10px;max-width:420px;overflow:hidden;border-radius:18px;background:linear-gradient(#8ed4f3,#d9f4ff 70%,#a7d88e 70%);box-shadow:inset 0 -7px 0 #75b978}
-.mode-jump .tasbih-jump-scene{display:block}
-.tasbih-cloud{position:absolute;font-size:2.5rem;filter:drop-shadow(0 4px 3px #315c7c28);animation:cloudDrift 7s linear infinite}
-.tasbih-cloud.one{left:8%;top:12px}.tasbih-cloud.two{right:10%;top:34px;animation-delay:-3.5s}
-.tasbih-runner{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);font-size:2.8rem;transform-origin:50% 100%;filter:drop-shadow(0 4px 2px #254b3b55)}
-.mode-jump .tasbih-runner.jumping{animation:tasbihJump .48s cubic-bezier(.3,.1,.4,1)}
-@keyframes tasbihJump{0%{transform:translate(-50%,0) rotate(0)}38%{transform:translate(-50%,-58px) rotate(-12deg)}68%{transform:translate(-50%,-45px) rotate(8deg)}100%{transform:translate(-50%,0) rotate(0)}}
-@keyframes cloudDrift{0%{translate:-12px 0}50%{translate:12px -5px}100%{translate:-12px 0}}
-.tasbih-stage.mode-jump .tasbih-progress{background:#174a3930}
-.tasbih-stage.mode-jump .tasbih-progress span{background:linear-gradient(90deg,#ffe28a,#fff)}
-.tasbih-chain.band-mode{border:3px solid var(--glow);border-radius:50%;max-width:220px;min-height:150px;padding:12px;gap:6px;transform:none}
-.tasbih-chain.hidden-beads{display:none}
-.tasbih-controls-extra{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}
-.tasbih-controls-extra label{display:flex;align-items:center;gap:6px;color:inherit;font-weight:800;font-size:.9rem}
-.tasbih-controls-extra select{padding:8px 10px;border-radius:10px;border:1px solid #ffffff55;background:#ffffffec;color:#203b30;font:inherit}
-.tasbih-arrow{position:absolute;left:0;top:-7px;transform:translateX(-50%);font-size:1.15rem;transition:left .2s;filter:drop-shadow(0 2px 2px #0005)}
-.tasbih-progress{position:relative}
-@media(max-width:600px){#quranMainAudio{bottom:76px;width:calc(100vw - 18px)}.tasbih-stage.mode-jump{min-height:360px}}
+/* Fester Qur'an-Audioplayer am unteren Bildschirmrand */
+#quranAudioDock{position:fixed;left:0;right:0;bottom:0;z-index:9998;background:rgba(17,55,39,.97);color:#fff;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-shadow:0 -8px 28px #102e1d40;display:none;backdrop-filter:blur(12px)}
+#quranAudioDock.visible{display:block}
+#quranAudioDock .dock-inner{width:min(100%,980px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#quranDockTitle{font-weight:900;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quranMainAudio{display:block;width:100%;height:38px;margin:0;accent-color:#f5d17b}
+body{padding-bottom:92px}
+.quran-word.playing{background:#ffe5a0!important;color:#382b0b!important;outline:3px solid #d5a73d}
+@media(max-width:520px){#quranAudioDock{padding-top:8px}#quranDockTitle{font-size:.82rem}}
+#quranDockActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#quranDockActions button{border:1px solid #ffffff55;border-radius:12px;padding:8px 13px;background:#ffffff18;color:#fff;font-weight:900;min-height:40px}
+#quranDockActions button.primary-dock{background:#ffcf67;color:#3d361d;border-color:#ffcf67}
+#quranAudioDock #quranMainAudio{flex:1;min-width:180px}
+#quranDockActions audio{width:100%}
+#quranAudioDock.visible{display:block}
 
 </style>
 </head>
@@ -232,14 +217,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <p id="authIntro">Melde dich an oder erstelle ein Konto auf diesem Gerät.</p>
   <div id="authLanguageWrap"><label for="authLanguage">🌍 Sprache / اللغة / Language</label><select id="authLanguage" onchange="setAppLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="ar">🇸🇦 العربية</option><option value="en">🇬🇧 English</option></select></div>
   <form id="authForm" onsubmit="event.preventDefault();submitLocalAuth()">
-   <label for="authName" id="authNameLabel" style="display:none">Dein Name</label><input id="authName" autocomplete="name" minlength="2" maxlength="60" placeholder="Dein Name" style="display:none">
-   <label for="authEmail">E-Mail-Adresse</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@beispiel.de">
-   <label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mindestens 6 Zeichen">
+   <label for="authName">Benutzername</label><input id="authName" autocomplete="username" minlength="2" maxlength="30" required placeholder="Dein Name">
+   <label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mindestens 8 Zeichen">
    <div class="auth-actions"><button class="primary" type="submit" id="authSubmit">Anmelden</button><button class="soft" type="button" onclick="toggleAuthMode()" id="authToggle">Konto erstellen</button></div>
   </form>
-  <button class="soft" type="button" id="googleSignIn" style="width:100%;margin-top:10px">Mit Google anmelden</button>
   <p id="authStatus" class="small" aria-live="polite"></p>
-  <p class="auth-note">Dein Konto wird mit Firebase Authentication verwaltet. Dein Profil und Anmeldezeitpunkte werden in Firestore gespeichert. Verwende ein eigenes Passwort und teile es mit niemandem.</p>
+  <p class="auth-note">Datenschutzhinweis: Dies ist nur eine lokale Profil-Sperre auf diesem Gerät, kein sicherer Kontoschutz. Lernstand und Profil bleiben im Browser. Teile das Gerät nur mit Personen, denen du vertraust; für echte Konten braucht es einen geschützten Server.</p>
  </div>
 </div>
 <header class="topbar">
@@ -340,7 +323,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       </div>
       <div class="quran-actions"><button type="button" onclick="playQuranRange()">▶ Bereich abspielen</button><button type="button" onclick="stopQuranAudio()">⏹ Stoppen</button><button type="button" onclick="playQuranFromStart()">▶ Ganze Sure</button></div>
       <p id="quranPlaybackStatus" class="small" aria-live="polite">Lade eine Sure und wähle dann deinen Versbereich.</p>
-      <audio id="quranMainAudio" class="quran-audio" controls preload="none"></audio>
+
     </div>
     <p class="dhikr-tip">📖 Die Versnummern stehen beim Text. Du kannst einen Bereich wie Vers 6 bis 9 auswählen und diesen mehrfach hintereinander üben.</p>
 <div class="panel" style="background:#f5faf5;margin:12px 0">
@@ -365,11 +348,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <input id="duaSearch" type="search" placeholder="z. B. Schlafen, Wissen, Vergebung …" oninput="renderDuas()" autocomplete="off">
       <button id="duaFavoritesToggle" class="soft" type="button" aria-pressed="false" onclick="toggleDuaFavorites()">♡ Nur Merkliste</button>
     </div>
-    <div class="dua-week-controls" role="group" aria-label="Dua-Auswahl">
-      <button id="duaWeeklyToggle" class="secondary" type="button" aria-pressed="true" onclick="setDuaView('weekly')">🌿 Diese Woche</button>
-      <button id="duaAllToggle" class="soft" type="button" aria-pressed="false" onclick="setDuaView('all')">Alle Duas</button>
-    </div>
-    <p class="dua-week-note" id="duaWeekNote">Jede Woche erscheinen ausgewählte Duas neu. Deine gemerkten Duas bleiben immer erhalten.</p>
     <label for="duaReciter"><b>🎙️ Qur'an-Rezitation für Qur'an-Duas</b></label>
     <select id="duaReciter" style="width:100%;padding:12px;border:1px solid #cbdccc;border-radius:12px;margin-top:7px;font:inherit">
       <option value="ar.alafasy">Mishary Rashid Alafasy</option>
@@ -393,7 +371,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="section-head"><div><h2>📿 Dhikr – Allah gedenken</h2><p>Wähle einen Dhikr, sprich ihn mit und zähle deine Wiederholungen.</p></div></div>
   <div class="tasbih-stage" id="tasbihStage">
     <div class="tasbih-inner">
-      <div class="tasbih-jump-scene" aria-hidden="true"><span class="tasbih-cloud one">☁️</span><span class="tasbih-cloud two">☁️</span><span class="tasbih-runner" id="tasbihRunner">🏃</span></div>
       <div class="tasbih-ar" id="tasbihArabic">سُبْحَانَ اللَّهِ</div>
       <div class="tasbih-latin" id="tasbihLatin">SUBHANALLAH</div>
       <div class="tasbih-meaning" id="tasbihMeaning">GLORY BE TO ALLAH</div>
@@ -402,14 +379,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div class="tasbih-chain" id="tasbihChain" aria-label="Tasbih-Perlenkette"></div>
       <button class="tasbih-tap" type="button" onclick="addDhikr()" aria-label="Dhikr einmal zählen">+1</button>
       <div class="tasbih-complete" id="tasbihComplete" aria-live="polite"></div>
-      <div class="tasbih-controls-extra">
-        <label for="tasbihStyle">Ansicht:
-          <select id="tasbihStyle" onchange="setTasbihStyle(this.value)"><option value="beads">Perlen</option><option value="band">Perlenband</option><option value="jump">Sprungreise</option></select>
-        </label>
-      </div>
       <div class="tasbih-footer">
         <label for="tasbihTarget">Ziel:</label>
-        <select id="tasbihTarget" onchange="localStorage.setItem('mahmoudTasbihTarget',this.value);updateTasbihDisplay()"><option value="33">33</option><option value="100">100</option><option value="0">Unendlich</option></select>
+        <select id="tasbihTarget" onchange="updateTasbihDisplay()"><option value="33">33 Perlen</option><option value="100">100 Wiederholungen</option></select>
         <button type="button" onclick="resetDhikr()">↺ Neu starten</button>
       </div>
     </div>
@@ -498,7 +470,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <div class="prayer-audio-controls">
       <button class="secondary" type="button" onclick="playAdhanForPrayer('Dhuhr')">🔊 Gebetsruf testen</button>
       <button class="soft" type="button" id="prayerAutoAdhanToggle" onclick="togglePrayerAutoAdhan()">🔔 Automatischen Gebetsruf einschalten</button>
-      <button class="soft" type="button" id="prayerReminderToggle" onclick="togglePrayerReminder()">⏰ 5-Minuten-Erinnerung aktivieren</button>
       <button class="soft" type="button" onclick="stopAdhan()">⏹ Gebetsruf stoppen</button>
     </div>
     <p id="prayerAutoStatus" class="small" aria-live="polite">Tippe auf einen Gebetszeit-Eintrag, um den passenden Gebetsruf zu hören.</p>
@@ -543,12 +514,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
   <div class="panel" style="margin-top:15px">
     <h2>🔐 Administrator-Bereich</h2>
-    <p class="small">Dieser Bereich ist für das bestätigte Admin-Konto Mahmoudalasaad80@gmail.com vorgesehen. Der Zugriff auf Benutzer und Login-Zeitpunkte wird zusätzlich durch Firestore-Sicherheitsregeln geschützt.</p>
-    <button class="soft" type="button" id="adminRefresh" hidden onclick="unlockAdmin()">Admin-Daten laden</button>
+    <p class="small">Wichtiger Sicherheitshinweis: Eine reine HTML-Datei kann keinen echten Administrator-Schutz bieten. Ein Code im Browser wäre für technisch versierte Nutzer auslesbar. Der geschützte Admin-Zugang bleibt deshalb deaktiviert, bis ein Server mit echter Anmeldung eingerichtet ist.</p>
+    <p class="small">Lokale Anmeldeverläufe sind keine verlässliche Sicherheits- oder Kinderschutzfunktion.</p>
+    <button class="soft" type="button" disabled aria-disabled="true">Admin-Zugang erst mit Server verfügbar</button>
     <p id="adminStatus" class="small" aria-live="polite"></p>
     <div id="adminPanel" hidden style="margin-top:12px">
-      <h3>👥 Registrierte Benutzer</h3><div id="adminUsers"></div>
-      <h3>📋 Letzte Anmeldungen</h3><div id="loginHistory"></div>
+      <h3>📋 Anmeldeübersicht</h3>
+      <p class="small">Gespeichert werden Benutzername und Zeitpunkt der Anmeldung – nur in diesem Browser auf diesem Gerät.</p>
+      <div id="loginHistory"></div>
+      <button class="soft" type="button" onclick="clearLoginHistory()">Anmeldeübersicht löschen</button>
     </div>
   </div>
   <div class="panel" style="margin-top:15px">
@@ -798,39 +772,27 @@ function playDhikrTone(){
 }
 function previewDhikrTone(){playDhikrTone();}
 function loadArabicDhikrVoices(){const select=document.getElementById('dhikrArabicVoice');if(!select||!('speechSynthesis'in window))return;const voices=speechSynthesis.getVoices().filter(v=>/^ar([_-]|$)/i.test(v.lang));const previous=localStorage.getItem('mahmoudDhikrVoice')||'';select.innerHTML='<option value="">Systemstimme (Arabisch)</option>';voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';select.appendChild(o)});if(voices.some(v=>v.name===previous))select.value=previous;else if(voices.length)select.value=voices[0].name;if(!voices.length){select.options[0].textContent='Keine arabische Stimme gefunden – Geräteeinstellungen prüfen';}}
-function setTasbihStyle(style){
- const stage=document.getElementById('tasbihStage'),chain=document.getElementById('tasbihChain');
- if(!stage||!chain)return;
- stage.classList.toggle('mode-jump',style==='jump');
- chain.classList.toggle('band-mode',style==='band');
- chain.classList.toggle('hidden-beads',style==='jump');
- localStorage.setItem('mahmoudTasbihStyle',style);
-}
 function updateTasbihDisplay(){
  const d=dhikrItems[Number(document.getElementById('dhikrSelect').value)||0];
  const target=Number(document.getElementById('tasbihTarget')?.value||33);
- const infinite=target===0;
- const effectiveTarget=infinite?100:target;
- const count=Math.min(dhikrCount,effectiveTarget);
+ const count=Math.min(dhikrCount,target);
  const counter=document.getElementById('tasbihCounter');
  if(counter)counter.textContent=dhikrCount;
- const label=document.getElementById('tasbihTargetLabel');if(label)label.textContent=infinite?' / ∞':' /'+target;
- const bar=document.getElementById('tasbihProgress');if(bar)bar.style.width=(infinite?dhikrCount%100:Math.min(100,dhikrCount/target*100))+'%';
- let arrow=bar?.parentElement?.querySelector('.tasbih-arrow');if(bar&&!arrow){arrow=document.createElement('span');arrow.className='tasbih-arrow';arrow.textContent='⬇';bar.parentElement.append(arrow);}
- if(arrow)arrow.style.left=(infinite?(dhikrCount%100):Math.min(100,dhikrCount/target*100))+'%';
+ const label=document.getElementById('tasbihTargetLabel');if(label)label.textContent=' /'+target;
+ const bar=document.getElementById('tasbihProgress');if(bar)bar.style.width=Math.min(100,dhikrCount/target*100)+'%';
  const ar=document.getElementById('tasbihArabic');if(ar)ar.textContent=d.ar;
  const latin=document.getElementById('tasbihLatin');if(latin)latin.textContent=d.name.toUpperCase();
  const meaning=document.getElementById('tasbihMeaning');if(meaning)meaning.textContent=d.meaning.toUpperCase();
  const chain=document.getElementById('tasbihChain');
- if(chain){chain.innerHTML='';const beadCount=infinite?33:Math.min(target,100);const beadPosition=infinite?dhikrCount%beadCount:dhikrCount;for(let i=0;i<beadCount;i++){const bead=document.createElement('span');bead.className='tasbih-bead'+(i<beadPosition?' done':'')+(i===beadPosition?' current':'');chain.appendChild(bead);}}
+ if(chain){chain.innerHTML='';const beadCount=Math.min(target,100);for(let i=0;i<beadCount;i++){const bead=document.createElement('span');bead.className='tasbih-bead'+(i<dhikrCount?' done':'')+(i===dhikrCount&&dhikrCount<target?' current':'');chain.appendChild(bead);}}
  const complete=document.getElementById('tasbihComplete');
- if(complete)complete.textContent=!infinite&&dhikrCount>=target?'✨ Alhamdulillah! Ziel erreicht – Mā schāʾ Allāh!':(infinite?'🌙 Dein Dhikr kann ohne Limit weitergehen.':'');
+ if(complete)complete.textContent=dhikrCount>=target?'✨ Alhamdulillah! Ziel erreicht – Mā schāʾ Allāh!':'';
  const stage=document.getElementById('tasbihStage');
  const themes=[['#241707','#56371b','#f4c66e','#d9a85d'],['#08271d','#10513a','#5ce0a0','#43bd85'],['#071c36','#123b68','#75c5ff','#5599df'],['#21150a','#53320e','#f4c66e','#d9a85d'],['#2b1020','#5b203c','#ff9fbd','#df8298'],['#21162e','#453064','#c7a6ff','#9874ce']];
  if(stage){const t=themes[Number(document.getElementById('dhikrSelect').value)||0];stage.style.setProperty('--stage1',t[0]);stage.style.setProperty('--stage2',t[1]);stage.style.setProperty('--glow',t[2]);stage.style.setProperty('--bead',t[3]);}
 }
 function selectDhikr(){const idx=Number(document.getElementById('dhikrSelect').value)||0;dhikrCount=Number(dhikrCounts[idx]||0);let d=dhikrItems[idx];document.getElementById('dhikrArabic').textContent=d.ar;document.getElementById('dhikrName').textContent=d.name;document.getElementById('dhikrMeaning').textContent=d.meaning;document.getElementById('dhikrCount').textContent=dhikrCount;updateTasbihDisplay();}
-function addDhikr(){const target=Number(document.getElementById('tasbihTarget')?.value||33);if(target>0&&dhikrCount>=target){showToast('Das Ziel ist schon erreicht.');return;}dhikrCount++;dhikrCounts[Number(document.getElementById('dhikrSelect').value)||0]=dhikrCount;localStorage.setItem('mahmoudDhikrCounts',JSON.stringify(dhikrCounts));if(navigator.vibrate)navigator.vibrate(12);const count=document.getElementById('dhikrCount');count.textContent=dhikrCount;count.classList.remove('bump');void count.offsetWidth;count.classList.add('bump');playDhikrTone();const runner=document.getElementById('tasbihRunner');if(runner&&document.getElementById('tasbihStyle')?.value==='jump'){runner.classList.remove('jumping');void runner.offsetWidth;runner.classList.add('jumping');}updateTasbihDisplay();if(target>0&&dhikrCount===target)showToast(target+' Wiederholungen erreicht. Mā schāʾ Allāh!');}
+function addDhikr(){const target=Number(document.getElementById('tasbihTarget')?.value||33);if(dhikrCount>=target){showToast('Das Ziel ist schon erreicht.');return;}dhikrCount++;dhikrCounts[Number(document.getElementById('dhikrSelect').value)||0]=dhikrCount;localStorage.setItem('mahmoudDhikrCounts',JSON.stringify(dhikrCounts));if(navigator.vibrate)navigator.vibrate(12);const count=document.getElementById('dhikrCount');count.textContent=dhikrCount;count.classList.remove('bump');void count.offsetWidth;count.classList.add('bump');playDhikrTone();updateTasbihDisplay();if(dhikrCount===target)showToast(target+' Wiederholungen erreicht. Mā schāʾ Allāh!');}
 function resetDhikr(){dhikrCount=0;dhikrCounts[Number(document.getElementById('dhikrSelect').value)||0]=0;localStorage.setItem('mahmoudDhikrCounts',JSON.stringify(dhikrCounts));document.getElementById('dhikrCount').textContent=dhikrCount;updateTasbihDisplay();}
 function speakDhikr(){let d=dhikrItems[Number(document.getElementById('dhikrSelect').value)||0];speak(d.ar,'ar-SA');}
 
@@ -871,45 +833,48 @@ async function loadQuranSurah(){
   renderQuranAyahs();document.getElementById('quranFromAyah').value=1;document.getElementById('quranToAyah').value=quranCurrentAyahs.length;document.getElementById('quranPlaybackStatus').textContent='Bereit: '+quranCurrentAyahs.length+' Verse geladen.';
  }catch(e){status.textContent='Diese Übersetzung konnte nicht geladen werden. Wähle eine andere Sprache oder versuche es später erneut.';}
 }
-const quranWordAudioCache={};
-async function playQuranWord(word,surah,ayah,wordIndex,button){
- document.querySelectorAll('.quran-word.is-playing').forEach(x=>x.classList.remove('is-playing'));
- if(button)button.classList.add('is-playing');
- const player=document.getElementById('quranMainAudio');
- const status=document.getElementById('quranPlaybackStatus');
+const quranWordAudioCache=new Map();
+function showQuranDock(title){const dock=document.getElementById('quranAudioDock');if(dock)dock.classList.add('visible');const label=document.getElementById('quranDockTitle');if(label)label.textContent=title||'Qur’an-Rezitation';syncQuranDockButtons();}
+function syncQuranDockButtons(){const p=document.getElementById('quranMainAudio'),b=document.getElementById('quranDockPlay');if(!p||!b)return;b.textContent=p.paused?'▶ Weiter':'⏸ Pause';b.setAttribute('aria-label',p.paused?'Wiedergabe fortsetzen':'Wiedergabe pausieren');}
+function toggleQuranDockPlayback(){const p=document.getElementById('quranMainAudio');if(!p)return;if(p.paused){if(!p.src&&quranPlaybackActive){playNextQuranAyah();return;}p.play().catch(()=>showToast('Audio konnte nicht gestartet werden.'));}else p.pause();syncQuranDockButtons();}
+
+function clearQuranWordHighlight(){document.querySelectorAll('.quran-word.playing').forEach(el=>el.classList.remove('playing'));}
+async function getQuranWordAudio(chapter,verse){
+ const key=chapter+':'+verse;if(quranWordAudioCache.has(key))return quranWordAudioCache.get(key);
+ const url='https://api.quran.com/api/v4/verses/by_key/'+encodeURIComponent(key)+'?words=true&word_fields=audio_url%2Ctext_uthmani&language=de';
+ const response=await fetch(url);if(!response.ok)throw new Error('Wort-Audio konnte nicht geladen werden.');
+ const data=await response.json();const words=(data.verse&&data.verse.words)||[];
+ const playable=words.filter(w=>w.char_type_name==='word'&&w.audio_url);
+ if(!playable.length)throw new Error('Für dieses Wort ist keine Einzelaufnahme verfügbar.');
+ quranWordAudioCache.set(key,playable);return playable;
+}
+async function speakQuranWord(chapter,verse,index,button){
+ const player=document.getElementById('quranMainAudio');if(!player)return;
  try{
-  const key=surah+':'+ayah;
-  if(!quranWordAudioCache[key]){
-   quranWordAudioCache[key]=fetch('https://api.quran.com/api/v4/verses/by_key/'+encodeURIComponent(key)+'?words=true&word_fields=audio_url')
-    .then(r=>{if(!r.ok)throw Error('Wort-Audio nicht verfügbar');return r.json();})
-    .then(j=>(j.verse?.words||[]).filter(w=>w.char_type_name==='word'));
-  }
-  const words=await quranWordAudioCache[key],entry=words[wordIndex];
-  if(!entry?.audio_url)throw Error('Für dieses Wort ist keine Einzelaufnahme verfügbar');
-  const audioUrl=new URL(entry.audio_url.replace(/^\/+/,''),'https://audio.qurancdn.com/').toString();
-  quranPlaybackActive=false;quranPlayQueue=[];
-  if('speechSynthesis'in window)speechSynthesis.cancel();
-  player.src=audioUrl;player.load();
-  if(status)status.textContent='Einzelwort-Rezitation · Sure '+surah+', Vers '+ayah+', Wort '+(wordIndex+1)+'.';
+  // Eine Wortauswahl beendet eine eventuell laufende Vers-Wiedergabeschlange.
+  quranPlaybackActive=false;quranPlayQueue=[];quranQueueIndex=0;
+  player.pause();
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  showQuranDock('Lade einzelnes Wort · Sure '+chapter+', Vers '+verse+' …');
+  const words=await getQuranWordAudio(chapter,verse);const item=words[index];
+  if(!item)throw new Error('Die Einzelaufnahme für dieses Wort wurde nicht gefunden.');
+  clearQuranWordHighlight();if(button)button.classList.add('playing');
+  const audioUrl=/^https?:/i.test(item.audio_url)?item.audio_url:new URL(item.audio_url.replace(/^\/+/,''),'https://audio.qurancdn.com/').href;
+  player.pause();player.src=audioUrl;player.playbackRate=1;showQuranDock('Einzelnes Wort · Sure '+chapter+', Vers '+verse+' · '+(item.text_uthmani||button?.textContent||''));
   await player.play();
- }catch(e){
-  if(status)status.textContent='Einzelwort-Audio gerade nicht erreichbar – die arabische Geräte-Stimme wird verwendet.';
-  if(!('speechSynthesis'in window)){showToast('Audio für dieses Wort ist nicht verfügbar.');return;}
-  speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.lang='ar-SA';utterance.rate=0.72;
-  const voices=speechSynthesis.getVoices();const arabic=voices.find(v=>/^ar([-_]|$)/i.test(v.lang));if(arabic)utterance.voice=arabic;
-  speechSynthesis.speak(utterance);
- }
+ }catch(error){showQuranDock('Audio nicht verfügbar');showToast(error.message||'Wort-Audio konnte nicht abgespielt werden.');}
 }
 function renderQuranAyahs(){
  const host=document.getElementById('quranAyahs'); if(!host)return;host.innerHTML='';
  quranCurrentAyahs.forEach(a=>{
-  const card=document.createElement('article');card.className='quran-ayah';
+  const card=document.createElement('article');card.className='quran-ayah';card.id='quran-ayah-'+a.number;
   const meta=document.createElement('div');meta.className='quran-meta';meta.textContent='Vers '+a.number;card.append(meta);
   const ar=document.createElement('div');ar.className='quran-arabic';ar.lang='ar';ar.dir='rtl';
-  a.arabic.trim().split(/\s+/).forEach((word,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='quran-word';btn.textContent=word;btn.title='Wort '+(index+1)+' anhören';btn.setAttribute('aria-label','Wort '+(index+1)+' anhören: '+word);btn.onclick=()=>playQuranWord(word,document.getElementById('quranSurah').value,a.number,index,btn);ar.append(btn);ar.append(document.createTextNode(' '));});
+  a.arabic.trim().split(/\s+/).forEach((word,index)=>{const btn=document.createElement('button');btn.type='button';btn.className='quran-word';btn.textContent=word;btn.title='Wort '+(index+1)+' anhören';btn.setAttribute('aria-label','Wort '+(index+1)+' anhören: '+word);btn.onclick=()=>speakQuranWord(Number(document.getElementById('quranSurah').value),a.number,index,btn);ar.append(btn);ar.append(document.createTextNode(' '));});
   card.append(ar);
   if(a.translation){const tr=document.createElement('div');tr.className='quran-translation';tr.textContent=a.translation;card.append(tr);}
   const practice=document.createElement('button');practice.type='button';practice.textContent='🎙️ Diesen Vers üben';practice.style.cssText='margin-top:8px;padding:9px 12px;border-radius:10px;background:#e8f3e9;color:#23563d;font-weight:800';practice.onclick=()=>{tartilExpectedAyah=a.arabic;document.getElementById('tartilStatus').textContent='Vers '+a.number+' ausgewählt. Tippe auf „Meine Rezitation aufnehmen“.';document.getElementById('tartilResult').textContent=''};card.append(practice);
+  const listenOne=document.createElement('button');listenOne.type='button';listenOne.className='soft';listenOne.textContent='▶ Nur diesen Vers hören';listenOne.style.cssText='margin:8px 8px 0 0';listenOne.onclick=()=>playSingleQuranAyah(a.number);card.append(listenOne);
   const listen=document.createElement('button');listen.type='button';listen.className='soft';listen.textContent='▶ Ab diesem Vers hören';listen.style.marginTop='8px';listen.onclick=()=>{const from=document.getElementById('quranFromAyah');const to=document.getElementById('quranToAyah');from.value=a.number;to.value=quranCurrentAyahs.length;playQuranRange();};card.append(listen);
   host.append(card);
  });
@@ -917,8 +882,25 @@ function renderQuranAyahs(){
 let quranPlayQueue=[],quranQueueIndex=0,quranRepeatLeft=1,quranRepeatTotal=1,quranPlaybackActive=false;
 function stopQuranAudio(){
  const player=document.getElementById('quranMainAudio');if(player){player.pause();player.removeAttribute('src');player.load();}
- document.querySelectorAll('.quran-word.is-playing').forEach(x=>x.classList.remove('is-playing'));
- quranPlaybackActive=false;quranPlayQueue=[];const status=document.getElementById('quranPlaybackStatus');if(status)status.textContent='Wiedergabe gestoppt.';
+ quranPlaybackActive=false;quranPlayQueue=[];quranQueueIndex=0;syncQuranDockButtons();
+ quranPlaybackActive=false;quranPlayQueue=[];clearQuranWordHighlight();const status=document.getElementById('quranPlaybackStatus');if(status)status.textContent='Wiedergabe gestoppt.';
+}
+function highlightAndFollowQuranAyah(number){
+ document.querySelectorAll('#quranAyahs .quran-active-ayah').forEach(el=>el.classList.remove('quran-active-ayah'));
+ const card=document.getElementById('quran-ayah-'+number);
+ if(card){card.classList.add('quran-active-ayah');card.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+function playSingleQuranAyah(number){
+ const ayah=quranCurrentAyahs.find(a=>a.number===number);
+ if(!ayah||!ayah.audio){showToast('Für diesen Vers ist gerade kein Audio verfügbar.');return;}
+ const player=document.getElementById('quranMainAudio');
+ quranPlaybackActive=false;quranPlayQueue=[];quranQueueIndex=0;
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ player.pause();player.src=ayah.audio;player.playbackRate=Number(document.getElementById('tartilSpeed')?.value||0.8);
+ showQuranDock('Nur dieser Vers · Sure '+document.getElementById('quranSurah').value+' · Vers '+number);
+ highlightAndFollowQuranAyah(number);
+ const status=document.getElementById('quranPlaybackStatus');if(status)status.textContent='Einzelvers '+number+' wird abgespielt.';
+ player.play().catch(()=>{if(status)status.textContent='Tippe auf ▶ im Qur’an-Player unten.';});
 }
 function playQuranRange(){
  if(!quranCurrentAyahs.length){showToast('Bitte zuerst eine Sure laden.');return;}
@@ -934,7 +916,7 @@ function playNextQuranAyah(){
  if(!quranPlaybackActive)return;
  const player=document.getElementById('quranMainAudio'),status=document.getElementById('quranPlaybackStatus');
  if(quranQueueIndex>=quranPlayQueue.length){quranRepeatLeft--;if(quranRepeatLeft>0)quranQueueIndex=0;else{quranPlaybackActive=false;if(status)status.textContent='Fertig! Dein Versbereich wurde '+quranRepeatTotal+'-mal abgespielt.';return;}}
- const ayah=quranPlayQueue[quranQueueIndex];player.src=ayah.audio;player.playbackRate=Number(document.getElementById('tartilSpeed')?.value||0.8);
+ const ayah=quranPlayQueue[quranQueueIndex];showQuranDock('Sure '+document.getElementById('quranSurah').value+' · Vers '+ayah.number+' · Rezitation');clearQuranWordHighlight();highlightAndFollowQuranAyah(ayah.number);player.src=ayah.audio;player.playbackRate=Number(document.getElementById('tartilSpeed')?.value||0.8);
  if(status)status.textContent='Wiederholung '+(quranRepeatTotal-quranRepeatLeft+1)+'/'+quranRepeatTotal+' · Vers '+ayah.number+' von '+quranPlayQueue[quranPlayQueue.length-1].number;
  quranQueueIndex++;player.play().catch(()=>{quranPlaybackActive=false;if(status)status.textContent='Audio konnte nicht automatisch starten. Tippe auf ▶ im Audio-Player.';});
 }
@@ -942,12 +924,8 @@ function playQuranFromStart(){
  if(!quranCurrentAyahs.length){showToast('Bitte zuerst eine Sure laden.');return;}
  document.getElementById('quranFromAyah').value=1;document.getElementById('quranToAyah').value=quranCurrentAyahs.length;document.getElementById('quranRepeat').value=1;playQuranRange();
 }
-document.addEventListener('DOMContentLoaded',()=>{
- const player=document.getElementById('quranMainAudio');if(player)player.addEventListener('ended',playNextQuranAyah);
- const style=localStorage.getItem('mahmoudTasbihStyle')||'beads';const selector=document.getElementById('tasbihStyle');if(selector)selector.value=style;setTasbihStyle(style);
- const target=document.getElementById('tasbihTarget');if(target&&localStorage.getItem('mahmoudTasbihTarget'))target.value=localStorage.getItem('mahmoudTasbihTarget');
- updateTasbihDisplay();updatePrayerReminderButton();
-});
+document.addEventListener('DOMContentLoaded',()=>{const player=document.getElementById('quranMainAudio');if(player){player.addEventListener('ended',playNextQuranAyah);player.addEventListener('play',syncQuranDockButtons);player.addEventListener('pause',syncQuranDockButtons);player.addEventListener('playing',syncQuranDockButtons);}});
+document.addEventListener('DOMContentLoaded',()=>{const player=document.getElementById('quranMainAudio');if(player){player.addEventListener('pause',()=>{if(!player.ended)clearQuranWordHighlight();});player.addEventListener('ended',clearQuranWordHighlight);player.addEventListener('error',()=>{const t=document.getElementById('quranDockTitle');if(t)t.textContent='Audio konnte nicht geladen werden';});}});
 
 const prophetStories=[
 ['Adam','Allah erschuf Adam und lehrte ihn die Namen. Adam und seine Frau lebten zunächst im Garten. Nachdem sie von dem Baum gegessen hatten, wandten sie sich reuevoll Allah zu. Allah nahm ihre Reue an und bestimmte, dass die Menschen auf der Erde leben. Adam gilt als erster Mensch und erster Prophet.','Lehre: Fehler eingestehen, um Vergebung bitten und aus Fehlern lernen.'],
@@ -980,27 +958,6 @@ function initProphets(){const sel=document.getElementById('prophetSelect'),grid=
 function renderProphet(){const sel=document.getElementById('prophetSelect');if(!sel||!prophetStories.length)return;const p=prophetStories[Number(sel.value)||0];const host=document.getElementById('prophetStory');host.innerHTML='';const h=document.createElement('h2');h.textContent=p[0];const story=document.createElement('p');story.textContent=p[1];const lesson=document.createElement('p');const strong=document.createElement('b');strong.textContent='Was wir daraus lernen: ';lesson.append(strong,document.createTextNode(p[2].replace('Lehre: ','')));const prev=document.createElement('button');prev.className='soft';prev.textContent='← Vorheriger Prophet';prev.disabled=Number(sel.value)===0;prev.onclick=()=>{sel.value=String(Number(sel.value)-1);renderProphet()};const next=document.createElement('button');next.className='soft';next.textContent='Nächster Prophet →';next.disabled=Number(sel.value)===prophetStories.length-1;next.onclick=()=>{sel.value=String(Number(sel.value)+1);renderProphet()};const nav=document.createElement('div');nav.className='actions';nav.append(prev,next);host.append(h,story,lesson,nav)}
 
 let duaShowFavorites=false;
-let duaViewMode='weekly';
-function getIsoWeekKey(date=new Date()){
- const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
- const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);
- const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
- const week=Math.ceil((((d-yearStart)/86400000)+1)/7);
- return d.getUTCFullYear()+'-W'+String(week).padStart(2,'0');
-}
-function getWeeklyDuaIndexes(){
- const key=getIsoWeekKey();let seed=0;for(const ch of key)seed=(seed*31+ch.charCodeAt(0))>>>0;
- const indexes=duas.map((_,i)=>i);
- for(let i=indexes.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[indexes[i],indexes[j]]=[indexes[j],indexes[i]];}
- return indexes.slice(0,Math.min(6,indexes.length));
-}
-function setDuaView(mode){
- duaViewMode=mode==='all'?'all':'weekly';duaShowFavorites=false;
- const fav=document.getElementById('duaFavoritesToggle');if(fav){fav.setAttribute('aria-pressed','false');fav.textContent='♡ Nur Merkliste';}
- document.getElementById('duaWeeklyToggle')?.setAttribute('aria-pressed',String(duaViewMode==='weekly'));
- document.getElementById('duaAllToggle')?.setAttribute('aria-pressed',String(duaViewMode==='all'));
- renderDuas();
-}
 let duaFavoriteIds=[];try{duaFavoriteIds=JSON.parse(localStorage.getItem('mahmoudFavoriteDuas')||'[]')||[]}catch{}
 let duaPlaybackToken=0;
 function toggleDuaFavorites(){duaShowFavorites=!duaShowFavorites;const b=document.getElementById('duaFavoritesToggle');b.setAttribute('aria-pressed',String(duaShowFavorites));b.textContent=duaShowFavorites?'♥ Merkliste aktiv – alle zeigen':'♡ Nur Merkliste';renderDuas();}
@@ -1019,12 +976,7 @@ async function playDua(index){
 function renderDuas(){
  const grid=document.getElementById('duaGrid'),search=(document.getElementById('duaSearch')?.value||'').trim().toLocaleLowerCase('de');if(!grid)return;grid.innerHTML='';let visible=0;
  duas.forEach((d,i)=>{
-  const hay=[d.title,d.latin,d.meaning,d.category,d.source].join(' ').toLocaleLowerCase('de');
-  const isFavorite=duaFavoriteIds.includes(String(i));
-  if(search&&!hay.includes(search))return;
-  if(duaShowFavorites&&!isFavorite)return;
-  if(!duaShowFavorites&&duaViewMode==='weekly'&&!isFavorite&&!getWeeklyDuaIndexes().includes(i))return;
-  visible++;
+  const hay=[d.title,d.latin,d.meaning,d.category,d.source].join(' ').toLocaleLowerCase('de');if(search&&!hay.includes(search))return;if(duaShowFavorites&&!duaFavoriteIds.includes(String(i)))return;visible++;
   const card=document.createElement('article');card.className='dua-card';
   const h=document.createElement('h3');h.textContent=d.title;card.append(h);
   const ar=document.createElement('div');ar.className='arabic';ar.lang='ar';ar.dir='rtl';ar.textContent=d.ar;card.append(ar);
@@ -1057,27 +1009,6 @@ function closeQuiz(){if(!quizFinished){showToast('Diese Prüfung kann nicht übe
 function renderProfile(){const name=state.userName||'Lernfreund';document.getElementById('learnerName').value=state.userName||'';document.getElementById('profileGreeting').textContent=state.profileCreated?'Salam, '+name+'! Schön, dass du weiterlernst.':'Du kannst freiwillig ein Profil mit deinem Namen anlegen oder ohne Anmeldung weitermachen.';document.getElementById('profileStreak').textContent=state.streak+' '+(state.streak===1?'Tag':'Tage');document.getElementById('streakTrophies').innerHTML=[3,7,14,30].map((n)=>{const won=state.streak>=n;return `<div class="badge-card" style="opacity:${won?1:.42}"><div style="font-size:2rem">${won?'🏆':'🔒'}</div><b>${n}-Tage-Pokal</b><div class="small">${won?'Für '+name:'Noch '+(n-state.streak)+' Tage bis zum Pokal'}</div>${won?`<div class="small">🏅 ${name}</div>`:''}</div>`}).join('');document.getElementById('badges').innerHTML=[['🔤','Buchstabenfreund',state.learned.length>=5],['📚','Fleißiger Lerner',state.learned.length>=10],['🎓','Prüfungsprofi',state.exams.length>=1],['📿','Fleißiger Dhikr',state.streak>=3]].map(x=>`<div class="badge-card" style="opacity:${x[2]?1:.45}">${x[0]} <b>${x[1]}</b><div class="small">${x[2]?'Freigeschaltet':'Noch gesperrt'}</div></div>`).join('')}
 function resetProgress(){if(confirm('Möchtest du wirklich deinen gesamten Lernfortschritt auf diesem Gerät löschen?')){localStorage.removeItem('mahmoudSave');state={mode:null,streak:0,lastStudyDate:null,learned:[],completed:[],month:1,exams:[],userName:'',profileCreated:false};save();renderProfile();showToast('Fortschritt zurückgesetzt.')}}
 let prayerCountdownTimer=null,prayerTimings=[],prayerAutoTimer=null,prayerAutoPending='',prayerAutoEnabled=localStorage.getItem('mahmoudAutoAdhan')==='true';
-let prayerReminderEnabled=localStorage.getItem('mahmoudPrayerReminder')!=='false';
-function updatePrayerReminderButton(){
- const b=document.getElementById('prayerReminderToggle');if(!b)return;
- const needsPermission=prayerReminderEnabled&&'Notification'in window&&Notification.permission==='default';
- b.textContent=!prayerReminderEnabled?'⏰ 5-Minuten-Erinnerung aktivieren':(needsPermission?'🔔 Erinnerung an · Benachrichtigungen erlauben':'🔔 5-Minuten-Erinnerung ist an');
- b.setAttribute('aria-pressed',String(prayerReminderEnabled));
-}
-async function togglePrayerReminder(){
- if(prayerReminderEnabled&&'Notification'in window&&Notification.permission==='default'){
-  try{await Notification.requestPermission();}catch(e){}
-  updatePrayerReminderButton();
-  const status=document.getElementById('prayerAutoStatus');
-  if(status)status.textContent=Notification.permission==='granted'?'Browser-Benachrichtigungen erlaubt. Die 5-Minuten-Erinnerung ist aktiv.':'Die Erinnerung bleibt in der geöffneten Lernwelt sichtbar; Browser-Benachrichtigungen sind nicht freigegeben.';
-  return;
- }
- prayerReminderEnabled=!prayerReminderEnabled;localStorage.setItem('mahmoudPrayerReminder',String(prayerReminderEnabled));
- updatePrayerReminderButton();
- const status=document.getElementById('prayerAutoStatus');
- if(status)status.textContent=prayerReminderEnabled?'Die Erinnerung erscheint 5 Minuten vor jedem Gebet.':'5-Minuten-Erinnerung ausgeschaltet.';
- if(prayerReminderEnabled)startPrayerAutoTimer();
-}
 const adhanFiles={
  Fajr:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_01_Fajr_Adhan.mp3',
  Dhuhr:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_02_Dhuhr_Adhan.mp3',
@@ -1091,38 +1022,11 @@ function togglePrayerAutoAdhan(){prayerAutoEnabled=!prayerAutoEnabled;localStora
 function stopAdhan(){const a=document.getElementById('adhanAudioPlayer');if(a){a.pause();a.currentTime=0;}const st=document.getElementById('prayerAutoStatus');if(st)st.textContent='Gebetsruf gestoppt.';}
 async function playAdhanForPrayer(key,automatic=false){
  const url=adhanFiles[key];if(!url){showToast('Für diesen Eintrag gibt es keinen Gebetsruf.');return;}
- const a=document.getElementById('adhanAudioPlayer'),status=document.getElementById('prayerAutoStatus');
- ['quranMainAudio','duaAudioPlayer'].forEach(id=>{const other=document.getElementById(id);if(other)other.pause();});
- if('speechSynthesis'in window)speechSynthesis.cancel();
- a.pause();a.src=url;a.load();a.onerror=()=>{status.textContent='Der Gebetsruf konnte nicht geladen werden. Prüfe deine Internetverbindung.';};
+ const a=document.getElementById('adhanAudioPlayer'),status=document.getElementById('prayerAutoStatus');a.pause();a.src=url;a.load();a.onerror=()=>{status.textContent='Der Gebetsruf konnte nicht geladen werden. Prüfe deine Internetverbindung.';};
  try{await a.play();status.textContent=(automatic?'Automatischer Gebetsruf: ':'Gebetsruf: ')+prayerLabels[key]+'.';return true;}catch(e){status.textContent='Audio blockiert oder nicht erreichbar. Tippe einmal auf „Gebetsruf testen“ und prüfe die Medienlautstärke.';return false;}
 }
 function startPrayerAutoTimer(){if(prayerAutoTimer)clearInterval(prayerAutoTimer);prayerAutoTimer=setInterval(checkPrayerAutoAdhan,15000);checkPrayerAutoAdhan();}
-function checkPrayerAutoAdhan(){
- if(!prayerTimings.length)return;
- const now=new Date(),dateKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
- for(const p of prayerTimings){
-  if(p.key==='Sunrise')continue;
-  const at=new Date(dateKey+'T'+p.time+':00'),delta=at-now;
-  const reminderKey='mahmoudPrayerReminder_'+dateKey+'_'+p.key;
-  if(prayerReminderEnabled&&delta>0&&delta<=5*60*1000&&localStorage.getItem(reminderKey)!=='1'){
-   localStorage.setItem(reminderKey,'1');
-   const message='In 5 Minuten ist '+prayerLabels[p.key]+' ('+p.time+' Uhr).';
-   showToast('⏰ '+message);
-   if('Notification'in window&&Notification.permission==='granted'){try{new Notification('Gebetserinnerung',{body:message,tag:reminderKey});}catch(e){}}
-  }
-  const adhanDelta=now-at;
-  if(prayerAutoEnabled&&adhanDelta>=0&&adhanDelta<180000){
-   const firedKey='mahmoudAdhanFired_'+dateKey+'_'+p.key;
-   if(localStorage.getItem(firedKey)!=='1'&&prayerAutoPending!==firedKey){
-    prayerAutoPending=firedKey;
-    playAdhanForPrayer(p.key,true).then(ok=>{if(ok)localStorage.setItem(firedKey,'1');prayerAutoPending='';});
-   }
-   break;
-  }
- }
-}
-
+function checkPrayerAutoAdhan(){if(!prayerAutoEnabled||!prayerTimings.length||document.hidden)return;const now=new Date(),dateKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');for(const p of prayerTimings){if(p.key==='Sunrise')continue;const at=new Date(dateKey+'T'+p.time+':00');const delta=now-at;if(delta>=0&&delta<180000){const firedKey='mahmoudAdhanFired_'+dateKey+'_'+p.key;if(localStorage.getItem(firedKey)!=='1'&&prayerAutoPending!==firedKey){prayerAutoPending=firedKey;playAdhanForPrayer(p.key,true).then(ok=>{if(ok)localStorage.setItem(firedKey,'1');prayerAutoPending='';});}break;}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPrayerAutoAdhan();});
 async function loadPrayerTimes(){
  const status=document.getElementById('prayerStatus');if(!navigator.geolocation){status.textContent='Standortbestimmung wird nicht unterstützt. Bitte gib deine Stadt oder Adresse ein.';return;}status.textContent='Dein Standort wird angefragt …';
@@ -1137,7 +1041,6 @@ async function fetchPrayerTimesAt(lat,lon,placeName){
  try{
   const method=document.getElementById('prayerMethod')?.value||'3',school=document.getElementById('prayerSchool')?.value||'0';const u=`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=${method}&school=${school}`;const r=await fetch(u);if(!r.ok)throw Error('Netzwerkfehler');const j=await r.json();if(j.code!==200)throw Error('Gebetszeiten nicht verfügbar');
   const names=[['Fajr','Fajr · Morgengebet'],['Sunrise','Sonnenaufgang'],['Dhuhr','Dhuhr · Mittagsgebet'],['Asr','Asr · Nachmittagsgebet'],['Maghrib','Maghrib · Abendgebet'],['Isha','Ischa · Nachtgebet']];prayerTimings=names.map(([key,label])=>({key,label,time:j.data.timings[key].split(' ')[0]}));
-  updatePrayerReminderButton();startPrayerAutoTimer();
   prayerTimings.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='prayer-time-button';b.disabled=p.key==='Sunrise';const left=document.createElement('span');left.className='prayer-time-label';const title=document.createElement('b');title.textContent=p.label;const hint=document.createElement('small');hint.textContent=p.key==='Sunrise'?'Sonnenaufgang – kein Pflichtgebet':'Tippen, um den Gebetsruf zu hören';left.append(title,hint);const time=document.createElement('strong');time.textContent=p.time+' Uhr';b.append(left,time);if(p.key!=='Sunrise')b.onclick=()=>playAdhanForPrayer(p.key);out.append(b);});
   status.textContent='📍 '+placeName+' · '+j.data.date.readable+' · '+(document.getElementById('prayerMethod').selectedOptions[0]?.textContent||'Berechnung')+'.';nextBox.style.display='block';
   const updateNext=()=>{const now=new Date(),date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');let upcoming=prayerTimings.filter(p=>p.key!=='Sunrise').map(p=>({...p,at:new Date(date+'T'+p.time+':00')})).find(p=>p.at>now);if(!upcoming){upcoming=prayerTimings.filter(p=>p.key!=='Sunrise').map(p=>({...p,at:new Date(date+'T'+p.time+':00')}))[0];upcoming.at.setDate(upcoming.at.getDate()+1);}const ms=upcoming.at-now,hrs=Math.floor(ms/3600000),mins=Math.floor((ms%3600000)/60000),secs=Math.floor((ms%60000)/1000);nextBox.textContent='⏳ Nächstes Gebet: '+upcoming.label+' um '+upcoming.time+' Uhr · noch '+(hrs?hrs+' Std. ':'')+mins+' Min. '+secs+' Sek.';};
@@ -1296,13 +1199,18 @@ function showTartilComparison(){
  const note=document.createElement('p');note.textContent='Grobe Wortübereinstimmung: '+pct+' %. Das ist nur eine technische Orientierung – keine Tajwīd- oder Aussprachebewertung.';document.getElementById('tartilResult').append(note);
 }
 
-// Die Anmeldung und Admin-Verwaltung werden weiter unten über Firebase Authentication/Firestore gesteuert.
 let authMode='login';
-function toggleAuthMode(){ /* wird vom Firebase-Modul gesetzt */ }
-function submitLocalAuth(){ /* wird vom Firebase-Modul gesetzt */ }
-function unlockAdmin(){ /* wird vom Firebase-Modul gesetzt */ }
-function localLogout(){ /* wird vom Firebase-Modul gesetzt */ }
-function clearLoginHistory(){ /* Login-Daten sind serverseitig geschützt */ }
+function toggleAuthMode(){authMode=authMode==='login'?'register':'login';document.getElementById('authTitle').textContent=authMode==='login'?'Willkommen zurück!':'Konto erstellen';document.getElementById('authIntro').textContent=authMode==='login'?'Melde dich mit deinem lokalen Konto an.':'Erstelle dein Lernkonto auf diesem Gerät.';document.getElementById('authSubmit').textContent=authMode==='login'?'Anmelden':'Registrieren';document.getElementById('authToggle').textContent=authMode==='login'?'Konto erstellen':'Zur Anmeldung';document.getElementById('authPassword').value='';document.getElementById('authStatus').textContent='';}
+async function passwordDigest(password,salt){const data=new TextEncoder().encode(salt+'|'+password);if(!crypto?.subtle)throw new Error('Dein Browser unterstützt die sichere lokale Passwortprüfung nicht. Öffne die Lernwelt über HTTPS oder einen lokalen Webserver.');const hash=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function submitLocalAuth(){const name=document.getElementById('authName').value.trim(),password=document.getElementById('authPassword').value,status=document.getElementById('authStatus');if(name.length<2||password.length<8){status.textContent='Bitte gib einen Benutzernamen und ein Passwort mit mindestens 8 Zeichen ein.';return}try{const key='mahmoud_localAccount',saved=JSON.parse(localStorage.getItem(key)||'null');if(authMode==='register'){if(saved){status.textContent='Auf diesem Gerät gibt es bereits ein Konto. Melde dich bitte an.';return}const salt=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();const hash=await passwordDigest(password,salt);localStorage.setItem(key,JSON.stringify({name,salt,hash}));localStorage.setItem('mahmoud_session','1');localStorage.setItem('mahmoud_userName',name);recordLogin(name);document.getElementById('authStatus').textContent='Konto erstellt!';}else{if(!saved){status.textContent='Noch kein Konto vorhanden. Tippe auf „Konto erstellen“. ';return}const hash=await passwordDigest(password,saved.salt);if(name.toLowerCase()!==saved.name.toLowerCase()||hash!==saved.hash){status.textContent='Benutzername oder Passwort stimmt nicht.';return}localStorage.setItem('mahmoud_session','1');localStorage.setItem('mahmoud_userName',saved.name);recordLogin(saved.name);}document.getElementById('authGate').style.display='none';document.body.style.overflow='';const welcome=document.getElementById('profileGreeting');if(welcome)welcome.textContent='Salam, '+(localStorage.getItem('mahmoud_userName')||name)+'! Schön, dass du weiterlernst.';}catch(e){status.textContent=e.message||'Anmeldung fehlgeschlagen.'}}
+// Kein Admin-Geheimnis im Frontend hinterlegen. Serverseitige Authentifizierung ist erforderlich.
+function recordLogin(name){const key='mahmoud_loginHistory';const logs=JSON.parse(localStorage.getItem(key)||'[]');logs.push({name,at:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(logs.slice(-200)));}
+function unlockAdmin(){const status=document.getElementById('adminStatus');if(status)status.textContent='Der Admin-Zugang ist aus Sicherheitsgründen deaktiviert, bis eine serverseitige Anmeldung eingerichtet ist.';}
+function renderLoginHistory(){const el=document.getElementById('loginHistory');if(!el)return;const logs=JSON.parse(localStorage.getItem('mahmoud_loginHistory')||'[]');el.innerHTML=logs.length?logs.slice().reverse().map(x=>'<p class="small">'+escapeHtml(x.name)+' – '+escapeHtml(x.at)+'</p>').join(''):'<p class="small">Noch keine Anmeldungen gespeichert.</p>';}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clearLoginHistory(){localStorage.removeItem('mahmoud_loginHistory');renderLoginHistory();}
+function localLogout(){localStorage.removeItem('mahmoud_session');location.reload()}
+
 function applyAppearance(){const theme=localStorage.getItem('mahmoud_theme')||'light';const size=localStorage.getItem('mahmoud_text_size')||'normal';document.body.classList.toggle('theme-dark',theme==='dark');document.body.classList.toggle('large-text',size==='large');document.body.classList.toggle('larger-text',size==='larger');const b=document.getElementById('themeToggle');if(b)b.textContent=theme==='dark'?'☀️ Helles Design aktivieren':'🌙 Dunkles Design aktivieren';}
 function toggleTheme(){localStorage.setItem('mahmoud_theme',(localStorage.getItem('mahmoud_theme')||'light')==='dark'?'light':'dark');applyAppearance();}
 function changeTextSize(dir){const levels=['normal','large','larger'];let i=levels.indexOf(localStorage.getItem('mahmoud_text_size')||'normal');i=Math.max(0,Math.min(2,i+dir));localStorage.setItem('mahmoud_text_size',levels[i]);applyAppearance();const el=document.getElementById('appearanceStatus');if(el)el.textContent='Textgröße: '+(i===0?'normal':i===1?'groß':'sehr groß')+'.';}
@@ -1315,305 +1223,36 @@ document.addEventListener('DOMContentLoaded',()=>{
  localStorage.removeItem('mahmoudTranslationKey');
  ['mahmoud_aiEndpoint','mahmoud_aiModel','mahmoud_aiApiKey'].forEach(k=>localStorage.removeItem(k));
  const lang=['de','ar','en'].includes(localStorage.getItem('mahmoudLanguage'))?localStorage.getItem('mahmoudLanguage'):'de';const sel=document.getElementById('appLanguage');if(sel)sel.value=lang;const loginSel=document.getElementById('authLanguage');if(loginSel)loginSel.value=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';if(lang!=='de')setTimeout(()=>translateWholeApp(lang),250);
- document.getElementById('authGate').style.display='flex';document.body.style.overflow='hidden';
+ if(localStorage.getItem('mahmoud_session')==='1'){document.getElementById('authGate').style.display='none';document.body.style.overflow='';}else{document.body.style.overflow='hidden';}
 });
 </script>
 
 
 <script>
-// Mahmoud Lernwelt als installierbare Web-App (PWA)
-let deferredInstallPrompt = null;
-let installButton = null;
-function isAppInstalled() {
-  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-}
-function getInstallHelp() {
-  const ua = navigator.userAgent || '';
-  if (/iphone|ipad|ipod/i.test(ua)) return 'So installierst du die Lernwelt auf iPhone/iPad:\n1. Öffne diese Website in Safari.\n2. Tippe auf „Teilen“ (das Quadrat mit Pfeil nach oben).\n3. Wähle „Zum Home-Bildschirm“.\n4. Tippe auf „Hinzufügen“. Danach findest du Mahmoud Lernwelt wie eine App auf deinem Startbildschirm.';
-  if (/android/i.test(ua)) return 'So installierst du die Lernwelt auf Android:\n1. Öffne diese Website in Chrome.\n2. Tippe auf „App installieren“ oder im Menü auf „App installieren“ / „Zum Startbildschirm hinzufügen“.\n3. Bestätige „Installieren“. Danach findest du Mahmoud Lernwelt bei deinen Apps.';
-  return 'So installierst du die Lernwelt auf diesem Gerät:\nÖffne die Website in Chrome oder Edge und wähle im Browser-Menü „App installieren“ oder „Diese Seite als App installieren“. Auf unterstützten Geräten kannst du auch das Installationssymbol in der Adressleiste verwenden.';
-}
-function showInstallButton() {
-  if (isAppInstalled() || installButton || !document.body) return;
-  installButton = document.createElement('button');
-  installButton.id = 'pwaInstallButton';
-  installButton.type = 'button';
-  installButton.textContent = '📲 Als App installieren';
-  installButton.setAttribute('aria-label', 'Mahmoud Lernwelt als App installieren');
-  installButton.style.cssText = 'position:fixed;right:12px;bottom:94px;z-index:30;background:#ffcf67;color:#3d361d;border:2px solid #fff;border-radius:16px;padding:12px 15px;font-weight:900;box-shadow:0 5px 16px #173c2b40;max-width:calc(100vw - 24px)';
-  installButton.addEventListener('click', async () => {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      try {
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') installButton.textContent = '✅ App wird installiert';
-      } catch (e) { console.warn('Installationsdialog konnte nicht geöffnet werden:', e); }
-      deferredInstallPrompt = null;
-    } else {
-      alert(getInstallHelp());
-    }
-  });
-  document.body.appendChild(installButton);
-}
+// PWA: Offline-Grundgeruest und Installation auf unterstützten Geräten
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service Worker konnte nicht registriert werden:', err)));
 }
+let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  showInstallButton();
+  event.preventDefault(); deferredInstallPrompt = event;
+  if (document.getElementById('pwaInstallButton')) return;
+  const b=document.createElement('button'); b.id='pwaInstallButton'; b.textContent='📲 App installieren';
+  b.style.cssText='position:fixed;right:14px;top:76px;z-index:30;background:#ffcf67;color:#3d361d;border:0;border-radius:14px;padding:11px 14px;font-weight:900;box-shadow:0 4px 14px #173c2b33';
+  b.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.remove();}); document.body.appendChild(b);
 });
-window.addEventListener('appinstalled', () => {
-  if (installButton) installButton.remove();
-  installButton = null;
-  deferredInstallPrompt = null;
-});
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallButton);
-else showInstallButton();
 </script>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
-  createUserWithEmailAndPassword, updateProfile, onAuthStateChanged,
-  signOut, sendEmailVerification
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  getFirestore, doc, setDoc, getDoc, collection, addDoc, serverTimestamp,
-  query, orderBy, limit, getDocs
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyD67KshQEHd95jDV5Ll_LwwWen9osyqJvI",
-  authDomain: "mahmoud-ee58a.firebaseapp.com",
-  projectId: "mahmoud-ee58a",
-  storageBucket: "mahmoud-ee58a.firebasestorage.app",
-  messagingSenderId: "65393615330",
-  appId: "1:65393615330:web:48237fe4335e5235d119bb",
-  measurementId: "G-V4X1YFFPDR"
-};
-
-const ADMIN_EMAIL = "Mahmoudalasaad80@gmail.com".toLowerCase();
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: "select_account" });
-let mode = "login";
-let lastRecordedUid = null;
-const $ = id => document.getElementById(id);
-
-function setStatus(message) {
-  const el = $("authStatus");
-  if (el) el.textContent = message;
-}
-function showGate(show) {
-  const gate = $("authGate");
-  if (gate) gate.style.display = show ? "flex" : "none";
-  document.body.style.overflow = show ? "hidden" : "";
-}
-function friendlyError(error) {
-  const messages = {
-    "auth/email-already-in-use": "Diese E-Mail-Adresse hat bereits ein Konto. Melde dich bitte an.",
-    "auth/invalid-email": "Bitte gib eine gültige E-Mail-Adresse ein.",
-    "auth/weak-password": "Das Passwort muss mindestens 6 Zeichen lang sein.",
-    "auth/invalid-credential": "E-Mail-Adresse oder Passwort ist nicht richtig.",
-    "auth/popup-closed-by-user": "Das Google-Anmeldefenster wurde geschlossen.",
-    "auth/unauthorized-domain": "mahmoud-wissen.github.io muss in Firebase unter Authorized domains eingetragen werden.",
-    "permission-denied": "Firestore hat den Zugriff verweigert. Bitte veröffentliche die Datei firestore.rules in Firebase.",
-    "unavailable": "Firebase ist gerade nicht erreichbar. Prüfe deine Internetverbindung."
-  };
-  return messages[error?.code] || error?.message || "Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
-}
-async function ensureUserDocument(user, displayName) {
-  const ref = doc(db, "users", user.uid);
-  const snap = await getDoc(ref);
-  const name = displayName || user.displayName || user.email?.split("@")[0] || "Lernwelt-Nutzer";
-  await setDoc(ref, {
-    uid: user.uid,
-    displayName: name,
-    email: user.email || "",
-    photoURL: user.photoURL || "",
-    createdAt: snap.exists() ? (snap.data().createdAt || serverTimestamp()) : serverTimestamp(),
-    lastLoginAt: serverTimestamp()
-  }, { merge: true });
-}
-async function recordOnlineLogin(user) {
-  if (lastRecordedUid === user.uid) return;
-  lastRecordedUid = user.uid;
-  try {
-    await addDoc(collection(db, "loginEvents"), {
-      uid: user.uid,
-      email: user.email || "",
-      displayName: user.displayName || "",
-      timestamp: serverTimestamp()
-    });
-  } catch (error) {
-    lastRecordedUid = null;
-    throw error;
-  }
-}
-function updateProfileGreeting(user) {
-  const name = user.displayName || user.email || "Lernwelt-Nutzer";
-  const greeting = $("profileGreeting");
-  if (greeting) greeting.textContent = "Salam, " + name + "! Schön, dass du weiterlernst.";
-  const learnerName = $("learnerName");
-  if (learnerName && user.displayName && !learnerName.value) learnerName.value = user.displayName;
-}
-function updateAuthMode() {
-  const nameInput = $("authName");
-  const nameLabel = $("authNameLabel");
-  if (nameInput) {
-    nameInput.style.display = mode === "register" ? "" : "none";
-    nameInput.required = mode === "register";
-  }
-  if (nameLabel) nameLabel.style.display = mode === "register" ? "" : "none";
-  $("authTitle").textContent = mode === "login" ? "Willkommen zurück!" : "Konto erstellen";
-  $("authIntro").textContent = mode === "login"
-    ? "Melde dich mit deinem Online-Konto an."
-    : "Erstelle dein persönliches Lernkonto.";
-  $("authSubmit").textContent = mode === "login" ? "Anmelden" : "Registrieren";
-  $("authToggle").textContent = mode === "login" ? "Konto erstellen" : "Zur Anmeldung";
-}
-window.toggleAuthMode = function() {
-  mode = mode === "login" ? "register" : "login";
-  updateAuthMode();
-  $("authPassword").value = "";
-  setStatus("");
-};
-window.submitLocalAuth = async function() {
-  const name = $("authName").value.trim();
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-  if (!email || password.length < 6 || (mode === "register" && name.length < 2)) {
-    setStatus(mode === "register"
-      ? "Bitte Name, gültige E-Mail-Adresse und Passwort (mindestens 6 Zeichen) eingeben."
-      : "Bitte E-Mail-Adresse und Passwort eingeben.");
-    return;
-  }
-  $("authSubmit").disabled = true;
-  try {
-    let credential;
-    if (mode === "register") {
-      credential = await createUserWithEmailAndPassword(auth, email, password);
-      await updateProfile(credential.user, { displayName: name });
-      await sendEmailVerification(credential.user);
-      setStatus("Konto erstellt. Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.");
-    } else {
-      credential = await signInWithEmailAndPassword(auth, email, password);
-    }
-    await ensureUserDocument(credential.user, name || undefined);
-  } catch (error) {
-    setStatus(friendlyError(error));
-  } finally {
-    $("authSubmit").disabled = false;
-  }
-};
-$("googleSignIn")?.addEventListener("click", async () => {
-  const button = $("googleSignIn");
-  button.disabled = true;
-  try {
-    const credential = await signInWithPopup(auth, googleProvider);
-    await ensureUserDocument(credential.user);
-  } catch (error) {
-    setStatus(friendlyError(error));
-  } finally {
-    button.disabled = false;
-  }
-});
-window.localLogout = async function() {
-  try {
-    await signOut(auth);
-    lastRecordedUid = null;
-    showGate(true);
-  } catch (error) {
-    console.error(error);
-  }
-};
-window.unlockAdmin = async function() {
-  let user = auth.currentUser;
-  const message = $("adminStatus");
-  const panel = $("adminPanel");
-  if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
-    if (message) message.textContent = "Kein Zugriff. Bitte melde dich mit " + ADMIN_EMAIL + " an.";
-    if (panel) panel.hidden = true;
-    return;
-  }
-  try {
-    await user.reload();
-    user = auth.currentUser;
-    await user.getIdToken(true);
-  } catch (error) {
-    if (message) message.textContent = "Admin-Konto konnte nicht aktualisiert werden: " + friendlyError(error);
-    if (panel) panel.hidden = true;
-    return;
-  }
-  if (!user.emailVerified) {
-    if (message) message.textContent = "Admin-Konto erkannt. Bitte bestätige zuerst " + ADMIN_EMAIL + " und klicke danach erneut auf „Admin-Daten laden“.";
-    if (panel) panel.hidden = true;
-    return;
-  }
-  if (message) message.textContent = "Admin-Daten werden geladen …";
-  try {
-    const usersSnap = await getDocs(query(collection(db, "users"), orderBy("lastLoginAt", "desc"), limit(100)));
-    const usersEl = $("adminUsers");
-    if (usersEl) {
-      usersEl.replaceChildren();
-      if (usersSnap.empty) usersEl.textContent = "Noch keine Benutzer registriert.";
-      usersSnap.forEach(item => {
-        const data = item.data();
-        const p = document.createElement("p");
-        p.className = "small";
-        p.textContent = (data.displayName || "Ohne Namen") + " — " + (data.email || "");
-        usersEl.appendChild(p);
-      });
-    }
-    const logsSnap = await getDocs(query(collection(db, "loginEvents"), orderBy("timestamp", "desc"), limit(100)));
-    const logsEl = $("loginHistory");
-    if (logsEl) {
-      logsEl.replaceChildren();
-      if (logsSnap.empty) logsEl.textContent = "Noch keine Anmeldungen gespeichert.";
-      logsSnap.forEach(item => {
-        const data = item.data();
-        const p = document.createElement("p");
-        p.className = "small";
-        const when = data.timestamp?.toDate ? data.timestamp.toDate().toLocaleString("de-DE") : "Zeit wird verarbeitet";
-        p.textContent = (data.displayName || "Unbekannt") + " (" + (data.email || "") + ") — " + when;
-        logsEl.appendChild(p);
-      });
-    }
-    if (panel) panel.hidden = false;
-    if (message) message.textContent = "Admin-Daten geladen. Angezeigt werden maximal 100 Benutzer und 100 Anmeldungen.";
-  } catch (error) {
-    if (message) message.textContent = friendlyError(error);
-    if (panel) panel.hidden = true;
-  }
-};
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    showGate(true);
-    return;
-  }
-  try {
-    await ensureUserDocument(user);
-    await recordOnlineLogin(user);
-    showGate(false);
-    updateProfileGreeting(user);
-    const isAdminAccount = (user.email || "").toLowerCase() === ADMIN_EMAIL;
-    const adminButton = $("adminRefresh");
-    if (adminButton) adminButton.hidden = !isAdminAccount;
-    if (isAdminAccount && !user.emailVerified && $("adminStatus")) {
-      $("adminStatus").textContent = "Dein Admin-Konto wurde erkannt. Bestätige deine E-Mail-Adresse und klicke danach auf „Admin-Daten laden“.";
-    }
-    if (!isAdminAccount && $("adminPanel")) $("adminPanel").hidden = true;
-  } catch (error) {
-    showGate(true);
-    setStatus("Firebase-Profil konnte nicht geladen werden: " + friendlyError(error));
-  }
-});
-updateAuthMode();
-</script>
+<div id="quranAudioDock" role="region" aria-label="Qur'an Audio-Player">
+ <div class="dock-inner">
+  <div id="quranDockTitle" aria-live="polite">Qur'an-Audio bereit</div>
+  <div id="quranDockActions">
+   <button id="quranDockPlay" class="primary-dock" type="button" onclick="toggleQuranDockPlayback()">▶ Weiter</button>
+   <button id="quranDockStop" type="button" onclick="stopQuranAudio()">■ Stopp</button>
+  </div>
+  <audio id="quranMainAudio" controls preload="none" aria-label="Qur’an-Audio abspielen, pausieren und steuern"></audio>
+ </div>
+</div>
 
 </body>
 </html>
