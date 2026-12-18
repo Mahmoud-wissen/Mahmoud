@@ -226,7 +226,29 @@ body{padding-bottom:92px}
 .hijri-scroll-hint{text-align:center;color:#718174;font-size:.82rem}
 @media(prefers-reduced-motion:no-preference){.hijri-month-ball{transition:transform .18s,box-shadow .18s}}
 
+
+/* Eigenständiger Lesebereich mit Harakat */
+.reading-intro{background:linear-gradient(145deg,#123d2c,#216447);color:#fff;border-radius:22px;padding:18px;margin:12px 0}
+.harakat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.harakat-chip{background:#fff8e6;border:1px solid #efd89c;border-radius:14px;padding:10px 5px;text-align:center;color:#49370f}
+.harakat-chip b{display:block;font-size:1.75rem;direction:rtl}
+.reading-filters{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px}
+.reading-filters button{white-space:nowrap;border:1px solid #cbdccc;border-radius:999px;background:#f1f7f1;color:#244b36;padding:9px 13px;font-weight:800}
+.reading-filters button.active{background:#e8b94e;border-color:#a9791d;color:#49340e}
+.reading-word-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.reading-word{border:1px solid #dce9dc;border-radius:16px;padding:13px;background:#fff;display:flex;flex-direction:column;gap:5px}
+.reading-word .word-ar{font-size:2rem;font-weight:900;direction:rtl;text-align:center;line-height:1.8;color:#173f2d}
+.reading-word .word-latin{text-align:center;color:#63766b;font-weight:750}
+.reading-word .word-meaning{text-align:center}
+.reading-word button{margin-top:5px}
+#readingScreen .bottom-lesson-note{font-size:.86rem;color:#68796e}
+@media(max-width:600px){.harakat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.bottomnav button{flex:0 0 auto;min-width:66px}}
+
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Zum Inhalt springen</a>
@@ -235,18 +257,20 @@ body{padding-bottom:92px}
   <div class="auth-mark">🦉📚</div><h1 id="authTitle">Willkommen in Mahmouds Lernwelt</h1>
   <p id="authIntro">Melde dich an oder erstelle ein Konto auf diesem Gerät.</p>
   <div id="authLanguageWrap"><label for="authLanguage">🌍 Sprache / اللغة / Language</label><select id="authLanguage" onchange="setAppLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="ar">🇸🇦 العربية</option><option value="en">🇬🇧 English</option></select></div>
+  <button class="primary" type="button" id="googleSignInButton" onclick="signInWithGoogle()" style="width:100%;margin:12px 0;background:#fff;color:#244b36;border:2px solid #d6dfd5">🌐 Mit Google anmelden</button>
+  <div class="small" style="text-align:center;margin-bottom:10px">oder mit lokalem Konto fortfahren</div>
   <form id="authForm" onsubmit="event.preventDefault();submitLocalAuth()">
    <label for="authName">Benutzername</label><input id="authName" autocomplete="username" minlength="2" maxlength="30" required placeholder="Dein Name">
    <label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mindestens 8 Zeichen">
    <div class="auth-actions"><button class="primary" type="submit" id="authSubmit">Anmelden</button><button class="soft" type="button" onclick="toggleAuthMode()" id="authToggle">Konto erstellen</button></div>
   </form>
   <p id="authStatus" class="small" aria-live="polite"></p>
-  <p class="auth-note">Datenschutzhinweis: Dies ist nur eine lokale Profil-Sperre auf diesem Gerät, kein sicherer Kontoschutz. Lernstand und Profil bleiben im Browser. Teile das Gerät nur mit Personen, denen du vertraust; für echte Konten braucht es einen geschützten Server.</p>
+  <p class="auth-note">Datenschutzhinweis: Die Google-Anmeldung verwendet Firebase Authentication. Die lokale Kontooption speichert Daten nur auf diesem Gerät. Lernfortschritt bleibt weiterhin lokal, sofern keine Cloud-Synchronisierung eingerichtet wurde.</p>
  </div>
 </div>
 <header class="topbar">
   <div class="brand"><span class="brand-mark">م</span> محمود</div>
-  <div class="stats"><button class="pill" onclick="showScreen('settingsScreen')" aria-label="Einstellungen">⚙️</button><div class="pill">🔥 <b id="streakCount">1</b></div></div>
+  <div class="stats"><button class="pill" id="pwaInstallButton" onclick="installMahmoudApp()" aria-label="Lernwelt als App installieren">📲 App</button><button class="pill" onclick="showScreen('settingsScreen')" aria-label="Einstellungen">⚙️</button><div class="pill">🔥 <b id="streakCount">1</b></div></div>
 </header>
 <main id="mainContent" tabindex="-1">
 <section id="homeScreen" class="screen active">
@@ -297,7 +321,7 @@ body{padding-bottom:92px}
 
 <section id="hijriCalendarScreen" class="screen">
   <div class="backline"><button onclick="showScreen('worldScreen')">← Lernwelt</button><b>التقويم الهجري</b></div>
-  <div class="section-head"><div><h2>🌙 التقويم الهجري</h2><p>Die islamischen Monate und der aktuelle Hilal.</p></div></div>
+  <div class="section-head"><div><h2>🌙 التقويم الهجري</h2><p>الأشهر الهجرية ورؤية الهلال</p></div></div>
   <div class="hijri-hero">
     <div id="hijriMoonIcon" class="hijri-moon" aria-label="Aktuelle Mondphase">🌒</div>
     <div id="hijriMoonName" class="hijri-moon-caption">Hilal</div>
@@ -305,11 +329,11 @@ body{padding-bottom:92px}
     <div id="hijriGregorianDate" class="small" style="color:#e2eee5;margin-top:5px"></div>
   </div>
   <div class="panel" style="margin-top:16px">
-    <div class="barline"><b>Die 12 islamischen Monate</b><span class="small">Wähle eine Kugel</span></div>
-    <div class="hijri-scroll-hint">← Wische nach links oder rechts →</div>
+    <div class="barline"><b dir="rtl">الأشهر الهجرية الاثنا عشر</b><span class="small">اختر شهراً</span></div>
+    <div class="hijri-scroll-hint">← اسحب للتنقل بين الأشهر →</div>
     <div id="hijriMonthStrip" class="hijri-month-strip" aria-label="Islamische Monate"></div>
     <div id="hijriSelectedDate" class="hijri-date-line" aria-live="polite"></div>
-    <div class="barline" style="margin-top:18px"><b>Tag auswählen</b><span id="hijriDayCount" class="small"></span></div>
+    <div class="barline" style="margin-top:18px"><b dir="rtl">اختر اليوم</b><span id="hijriDayCount" class="small"></span></div>
     <div id="hijriDayGrid" class="hijri-day-grid"></div>
     <p class="small" style="margin-top:14px">Hinweis: Die Mondphase wird astronomisch angenähert. Der tatsächliche Beginn eines islamischen Monats kann je nach örtlicher Mondsichtung um einen Tag abweichen.</p>
   </div>
@@ -334,12 +358,16 @@ body{padding-bottom:92px}
   </div>
 </section>
 
+
+
+
 <section id="readingScreen" class="screen">
-  <div class="backline"><button onclick="showScreen('worldScreen')">← Lernwelt</button><b>Leseschloss</b></div>
-  <div class="lesson-card"><div class="eyebrow" style="color:#39845b">Leseunterricht</div><h2>Vom Buchstaben zum Wort</h2><p>Arabisch wird von rechts nach links gelesen. Buchstaben verändern ihre Form, wenn sie miteinander verbunden werden.</p><div class="arabic">بَ + ا = بَا</div><p><b>Ba + Alif = Baa</b></p><button class="primary" onclick="startReadingQuiz()">Lese-Quiz starten</button></div>
+ <div class="backline"><button onclick="showScreen('worldScreen')">← Lernwelt</button><b>📚 Lesen · القراءة</b></div>
+ <div class="reading-intro"><div class="eyebrow" style="color:#f5df9e">Von Anfang an lesen lernen</div><h2>Harakāt Schritt für Schritt</h2><p>Übe kurze Vokale und Sukūn. Tippe auf ein Wort, um es anzuhören. Arabisch liest man von rechts nach links.</p></div>
+ <div class="panel"><h3>Die vier Zeichen</h3><div class="harakat-row" dir="rtl"><div class="harakat-chip"><b>بَ</b><strong>Fatḥa</strong><small>kurzes a</small></div><div class="harakat-chip"><b>بِ</b><strong>Kasra</strong><small>kurzes i</small></div><div class="harakat-chip"><b>بُ</b><strong>Ḍamma</strong><small>kurzes u</small></div><div class="harakat-chip"><b>بْ</b><strong>Sukūn</strong><small>kein Vokal</small></div></div><p class="small">Ein Beispiel: دَ = da · دِ = di · دُ = du · دْ = d ohne folgenden Vokal.</p></div>
+ <div class="panel" style="margin-top:14px"><div class="section-head"><div><h3>Wörter üben</h3><p class="small">Mit Vokalzeichen, Lautschrift und Bedeutung.</p></div></div><div class="reading-filters" id="readingFilters"><button class="active" data-filter="all" onclick="filterReadingWords('all',this)">Alle Wörter</button><button data-filter="fatha" onclick="filterReadingWords('fatha',this)">Fatḥa</button><button data-filter="kasra" onclick="filterReadingWords('kasra',this)">Kasra</button><button data-filter="damma" onclick="filterReadingWords('damma',this)">Ḍamma</button><button data-filter="sukun" onclick="filterReadingWords('sukun',this)">Sukūn</button></div><div id="readingWordGrid" class="reading-word-grid"></div><p class="bottom-lesson-note">Die Wörter sind Lernbeispiele. Bei Qur’an-Rezitation und feinen Aussprache-Unterschieden hilft zusätzlich eine qualifizierte Lehrperson.</p></div>
+ <div class="panel" style="margin-top:14px"><h3>Mini-Leseübung</h3><p>Was bedeutet <span class="arabic" style="font-size:1.6rem">دَرْسٌ</span>?</p><div class="actions"><button class="soft" onclick="readingAnswer(false)">Buch</button><button class="soft" onclick="readingAnswer(true)">Lektion</button><button class="soft" onclick="readingAnswer(false)">Stift</button></div><p id="readingQuizFeedback" class="feedback" aria-live="polite"></p></div>
 </section>
-
-
 
 <section id="surasScreen" class="screen">
   <div class="backline"><button onclick="showScreen('worldScreen')">← Lernwelt</button><b>Suren-Reise</b></div>
@@ -582,6 +610,8 @@ body{padding-bottom:92px}
 <nav class="bottomnav" aria-label="Hauptnavigation">
  <button class="active" data-nav="homeScreen" onclick="showScreen('homeScreen')"><span>🏠</span>Start</button>
  <button data-nav="worldScreen" onclick="showScreen('worldScreen')"><span>🗺️</span>Lernwelt</button>
+ <button data-nav="readingScreen" onclick="showScreen('readingScreen');renderReadingWords()"><span>📚</span>Lesen</button>
+ <button data-nav="hijriCalendarScreen" onclick="showScreen('hijriCalendarScreen');renderHijriCalendar()"><span>🌙</span>Kalender</button>
  <button data-nav="surasScreen" onclick="showScreen('surasScreen')"><span>📖</span>Qur'an</button>
  <button data-nav="duasScreen" onclick="showScreen('duasScreen')"><span>🤲</span>Duas</button>
  <button data-nav="prayerScreen" onclick="showScreen('prayerScreen')"><span>🕌</span>Gebet</button>
@@ -687,10 +717,44 @@ function renderHijriCalendar(){
  const strip=document.getElementById('hijriMonthStrip');strip.innerHTML='';
  hijriMonthNames.forEach((name,i)=>{const month=i+1,b=document.createElement('button');b.type='button';b.className='hijri-month-ball'+(month===hijriSelectedMonth?' selected':'');b.innerHTML='<span class="arabic-month">'+name+'</span><small>'+(month===cur.month&&cur.year?'● Aktuell':'')+'</small>';b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(month===hijriSelectedMonth));b.onclick=()=>{hijriSelectedMonth=month;hijriSelectedDay=month===cur.month?cur.day:1;renderHijriCalendar();};strip.appendChild(b);});
  const days=hijriDaysInMonth(cur.year,hijriSelectedMonth);hijriSelectedDay=Math.min(hijriSelectedDay,days);
- document.getElementById('hijriSelectedDate').innerHTML='<div style="font-size:2rem;font-weight:950">'+hijriSelectedDay+'</div><div dir="rtl" style="font-size:1.25rem;font-weight:900">'+hijriMonthNames[hijriSelectedMonth-1]+' · '+cur.year+' هـ</div><div class="small">Ausgewählter islamischer Tag</div>';
+ document.getElementById('hijriSelectedDate').innerHTML='<div style="font-size:2rem;font-weight:950">'+hijriSelectedDay+'</div><div dir="rtl" style="font-size:1.25rem;font-weight:900">'+hijriMonthNames[hijriSelectedMonth-1]+' · '+cur.year+' هـ</div><div class="small" dir="rtl">اليوم الهجري المختار</div>';
  document.getElementById('hijriDayCount').textContent=days+' Tage';const grid=document.getElementById('hijriDayGrid');grid.innerHTML='';
  for(let d=1;d<=days;d++){const b=document.createElement('button');b.type='button';b.className='hijri-day'+(d===hijriSelectedDay?' selected':'')+(hijriSelectedMonth===cur.month&&d===cur.day?' today':'');b.textContent=d;b.setAttribute('aria-pressed',String(d===hijriSelectedDay));b.onclick=()=>{hijriSelectedDay=d;renderHijriCalendar();};grid.appendChild(b);}
 }
+
+const readingWords=[
+ {ar:'دَرَسَ',latin:'darasa',meaning:'er lernte / studierte',type:'fatha'},
+ {ar:'كَتَبَ',latin:'kataba',meaning:'er schrieb',type:'fatha'},
+ {ar:'فَتَحَ',latin:'fataḥa',meaning:'er öffnete',type:'fatha'},
+ {ar:'ذَهَبَ',latin:'dhahaba',meaning:'er ging',type:'fatha'},
+ {ar:'جَلَسَ',latin:'jalasa',meaning:'er saß',type:'fatha'},
+ {ar:'سَمِعَ',latin:'samiʿa',meaning:'er hörte',type:'kasra'},
+ {ar:'شَرِبَ',latin:'shariba',meaning:'er trank',type:'kasra'},
+ {ar:'كِتَابٌ',latin:'kitābun',meaning:'ein Buch',type:'kasra'},
+ {ar:'كَبِيرٌ',latin:'kabīrun',meaning:'groß',type:'kasra'},
+ {ar:'صَغِيرٌ',latin:'ṣaghīrun',meaning:'klein',type:'kasra'},
+ {ar:'مُسْلِمٌ',latin:'muslimun',meaning:'ein Muslim',type:'damma'},
+ {ar:'رُسُلٌ',latin:'rusulun',meaning:'Gesandte',type:'damma'},
+ {ar:'كُتُبٌ',latin:'kutubun',meaning:'Bücher',type:'damma'},
+ {ar:'دَرْسٌ',latin:'darsun',meaning:'eine Lektion',type:'sukun'},
+ {ar:'مَكْتَبٌ',latin:'maktabun',meaning:'ein Schreibtisch / Büro',type:'sukun'},
+ {ar:'مَسْجِدٌ',latin:'masjidun',meaning:'eine Moschee',type:'sukun'},
+ {ar:'بَيْتٌ',latin:'baytun',meaning:'ein Haus',type:'sukun'},
+ {ar:'قَلْبٌ',latin:'qalbun',meaning:'ein Herz',type:'sukun'},
+ {ar:'نَجْمٌ',latin:'najmun',meaning:'ein Stern',type:'sukun'},
+ {ar:'بَابٌ',latin:'bābun',meaning:'eine Tür',type:'fatha'},
+ {ar:'قَلَمٌ',latin:'qalamun',meaning:'ein Stift',type:'fatha'},
+ {ar:'وَلَدٌ',latin:'waladun',meaning:'ein Junge',type:'fatha'},
+ {ar:'بِنْتٌ',latin:'bintun',meaning:'ein Mädchen',type:'sukun'},
+ {ar:'مَدْرَسَةٌ',latin:'madrasatun',meaning:'eine Schule',type:'sukun'},
+ {ar:'نُورٌ',latin:'nūrun',meaning:'Licht',type:'damma'},
+ {ar:'سَلَامٌ',latin:'salāmun',meaning:'Frieden / Gruß',type:'fatha'},
+ {ar:'عِلْمٌ',latin:'ʿilmun',meaning:'Wissen',type:'sukun'},
+ {ar:'رَحْمَةٌ',latin:'raḥmatun',meaning:'Barmherzigkeit',type:'fatha'}
+];
+function renderReadingWords(filter='all'){const grid=document.getElementById('readingWordGrid');if(!grid)return;grid.innerHTML='';readingWords.filter(w=>filter==='all'||w.type===filter).forEach(w=>{const card=document.createElement('article');card.className='reading-word';const ar=document.createElement('div');ar.className='word-ar';ar.dir='rtl';ar.textContent=w.ar;const latin=document.createElement('div');latin.className='word-latin';latin.textContent=w.latin;const meaning=document.createElement('div');meaning.className='word-meaning';meaning.textContent=w.meaning;const btn=document.createElement('button');btn.className='soft';btn.type='button';btn.textContent='🔊 Anhören';btn.onclick=()=>speak(w.ar,'ar-SA');card.append(ar,latin,meaning,btn);grid.appendChild(card);});}
+function filterReadingWords(filter,button){document.querySelectorAll('#readingFilters button').forEach(b=>b.classList.toggle('active',b===button));renderReadingWords(filter);}
+function readingAnswer(correct){const f=document.getElementById('readingQuizFeedback');if(f)f.textContent=correct?'Richtig! دَرْسٌ bedeutet „Lektion“.':'Versuche es noch einmal: دَرْسٌ bedeutet „Lektion“.';}
 
 function showScreen(id){
  const target=document.getElementById(id);if(!target)return;
@@ -701,6 +765,8 @@ function showScreen(id){
  target.classList.add('active');
  document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));
  if(id==='alphabetScreen')drawLetter();
+ if(id==='readingScreen')renderReadingWords();
+ if(id==='hijriCalendarScreen')renderHijriCalendar();
  if(id==='surasScreen'&&!document.getElementById('quranSurah').dataset.ready){document.getElementById('quranSurah').dataset.ready='1';initQuran();}
  if(id==='duasScreen')renderDuas();
  if(id==='prophetsScreen')initProphets();
@@ -1261,6 +1327,58 @@ function showTartilComparison(){
  const note=document.createElement('p');note.textContent='Grobe Wortübereinstimmung: '+pct+' %. Das ist nur eine technische Orientierung – keine Tajwīd- oder Aussprachebewertung.';document.getElementById('tartilResult').append(note);
 }
 
+// Firebase Google-Anmeldung. Die öffentliche Web-App-Konfiguration wird in www/firebase-config.js ergänzt.
+let mahmoudFirebaseAuth=null;
+function firebaseConfigReady(){
+ const c=window.MAHMOUD_FIREBASE_CONFIG;
+ return !!(c && c.apiKey && c.authDomain && c.projectId && c.appId && !String(c.apiKey).includes('HIER_'));
+}
+function getMahmoudFirebaseAuth(){
+ if(!firebaseConfigReady()) throw new Error('Firebase-Webkonfiguration fehlt noch. Trage die Web-App-Konfiguration in firebase-config.js ein.');
+ if(!window.firebase) throw new Error('Firebase konnte nicht geladen werden. Bitte Internetverbindung prüfen.');
+ if(!firebase.apps.length) firebase.initializeApp(window.MAHMOUD_FIREBASE_CONFIG);
+ mahmoudFirebaseAuth=firebase.auth();
+ return mahmoudFirebaseAuth;
+}
+async function signInWithGoogle(){
+ const button=document.getElementById('googleSignInButton'),status=document.getElementById('authStatus');
+ try{
+  if(button){button.disabled=true;button.textContent='Google-Anmeldung wird geöffnet …';}
+  status.textContent='';
+  const auth=getMahmoudFirebaseAuth();
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  let result;
+  try{result=await auth.signInWithPopup(provider);}
+  catch(error){if(error.code==='auth/popup-blocked'||error.code==='auth/operation-not-supported-in-this-environment')result=await auth.signInWithRedirect(provider);else throw error;}
+  if(result && result.user) await finishGoogleSignIn(result.user);
+ }catch(error){
+  status.textContent=(error.code==='auth/unauthorized-domain'?'Diese Website-Domain ist in Firebase Authentication noch nicht freigegeben. ': '')+(error.message||'Google-Anmeldung fehlgeschlagen.');
+ }finally{if(button){button.disabled=false;button.textContent='🌐 Mit Google anmelden';}}
+}
+async function finishGoogleSignIn(user){
+ const name=user.displayName||user.email||'Lernfreund';
+ localStorage.setItem('mahmoud_session','1');
+ localStorage.setItem('mahmoud_userName',name);
+ localStorage.setItem('mahmoud_google_uid',user.uid);
+ localStorage.setItem('mahmoud_google_email',user.email||'');
+ recordLogin(name);
+ try{
+  const db=firebase.firestore();
+  await db.collection('users').doc(user.uid).set({uid:user.uid,name,email:user.email||'',photoURL:user.photoURL||'',lastLogin:firebase.firestore.FieldValue.serverTimestamp(),createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  await db.collection('users').doc(user.uid).collection('loginHistory').add({at:firebase.firestore.FieldValue.serverTimestamp(),provider:'google'});
+ }catch(cloudError){console.warn('Firebase-Profil/Anmeldeverlauf konnte nicht gespeichert werden:',cloudError);}
+ const gate=document.getElementById('authGate');if(gate)gate.style.display='none';
+ document.body.style.overflow='';
+ const welcome=document.getElementById('profileGreeting');if(welcome)welcome.textContent='Salam, '+name+'! Schön, dass du weiterlernst.';
+ if(typeof state!=='undefined'&&state){state.userName=name;state.profileCreated=true;if(typeof save==='function')save();}
+}
+async function handleGoogleRedirect(){
+ try{if(!firebaseConfigReady())return;const auth=getMahmoudFirebaseAuth();const result=await auth.getRedirectResult();if(result&&result.user)await finishGoogleSignIn(result.user);}
+ catch(error){const status=document.getElementById('authStatus');if(status)status.textContent=error.message||'Google-Anmeldung fehlgeschlagen.';}
+}
+document.addEventListener('DOMContentLoaded',()=>{handleGoogleRedirect();});
+
 let authMode='login';
 function toggleAuthMode(){authMode=authMode==='login'?'register':'login';document.getElementById('authTitle').textContent=authMode==='login'?'Willkommen zurück!':'Konto erstellen';document.getElementById('authIntro').textContent=authMode==='login'?'Melde dich mit deinem lokalen Konto an.':'Erstelle dein Lernkonto auf diesem Gerät.';document.getElementById('authSubmit').textContent=authMode==='login'?'Anmelden':'Registrieren';document.getElementById('authToggle').textContent=authMode==='login'?'Konto erstellen':'Zur Anmeldung';document.getElementById('authPassword').value='';document.getElementById('authStatus').textContent='';}
 async function passwordDigest(password,salt){const data=new TextEncoder().encode(salt+'|'+password);if(!crypto?.subtle)throw new Error('Dein Browser unterstützt die sichere lokale Passwortprüfung nicht. Öffne die Lernwelt über HTTPS oder einen lokalen Webserver.');const hash=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -1296,13 +1414,13 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service Worker konnte nicht registriert werden:', err)));
 }
 let deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault(); deferredInstallPrompt = event;
-  if (document.getElementById('pwaInstallButton')) return;
-  const b=document.createElement('button'); b.id='pwaInstallButton'; b.textContent='📲 App installieren';
-  b.style.cssText='position:fixed;right:14px;top:76px;z-index:30;background:#ffcf67;color:#3d361d;border:0;border-radius:14px;padding:11px 14px;font-weight:900;box-shadow:0 4px 14px #173c2b33';
-  b.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.remove();}); document.body.appendChild(b);
-});
+window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredInstallPrompt = event; });
+async function installMahmoudApp(){
+ const btn=document.getElementById('pwaInstallButton');
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;return;}
+ if(window.matchMedia('(display-mode: standalone)').matches){showToast('Mahmoud Lernwelt ist bereits als App installiert.');return;}
+ showToast('Zum Installieren: Browser-Menü öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Für eine Android-APK ist zusätzlich ein Android-Build nötig.');
+}
 </script>
 
 <div id="quranAudioDock" role="region" aria-label="Qur'an Audio-Player">
