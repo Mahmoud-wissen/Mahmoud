@@ -207,6 +207,25 @@ body{padding-bottom:92px}
 #quranDockActions audio{width:100%}
 #quranAudioDock.visible{display:block}
 
+
+/* Hijri-Kalender mit Hilal-Anzeige */
+.hijri-hero{background:linear-gradient(145deg,#123d2c,#1c6246);color:#fff;border-radius:24px;padding:22px;text-align:center;box-shadow:0 12px 30px #173c2b22}
+.hijri-moon{font-size:5.2rem;line-height:1.15;filter:drop-shadow(0 5px 12px #f7d77a55)}
+.hijri-moon-caption{color:#f7e6b5;font-weight:800;margin-top:4px}
+.hijri-month-strip{display:flex;gap:12px;overflow-x:auto;padding:16px 4px 20px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.hijri-month-ball{flex:0 0 104px;min-height:104px;border-radius:50%;border:2px solid #d6dfd5;background:linear-gradient(145deg,#fff,#edf4ed);color:#244b36;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;scroll-snap-align:center;box-shadow:0 5px 12px #183d2b18;padding:8px}
+.hijri-month-ball .arabic-month{font-size:1.12rem;font-weight:950;direction:rtl}
+.hijri-month-ball small{font-size:.68rem;color:#58715f}
+.hijri-month-ball.selected{background:linear-gradient(145deg,#ffe9a8,#e8b94e);border:3px solid #b98522;color:#4a3510;transform:translateY(-3px);box-shadow:0 8px 18px #bd8c2c55}
+.hijri-month-ball.selected small{color:#634a1b}
+.hijri-day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}
+.hijri-day{min-height:42px;border-radius:12px;background:#edf4ed;color:#244b36;border:1px solid #d7e5d8;font-weight:850;padding:6px 2px}
+.hijri-day.selected{background:#e8b94e;color:#49340e;border:2px solid #a9791d}
+.hijri-day.today{outline:2px solid #39845b;outline-offset:1px}
+.hijri-date-line{text-align:center;background:#fff8e6;border:1px solid #f0d99c;border-radius:16px;padding:14px;color:#4a3814;margin-top:12px}
+.hijri-scroll-hint{text-align:center;color:#718174;font-size:.82rem}
+@media(prefers-reduced-motion:no-preference){.hijri-month-ball{transition:transform .18s,box-shadow .18s}}
+
 </style>
 </head>
 <body>
@@ -263,6 +282,7 @@ body{padding-bottom:92px}
       <button class="island" onclick="openArea('prayer')"><span class="island-icon">🕌</span><strong>Gebetsplatz</strong><small>Zeiten & Qibla</small></button>
       <button class="island" onclick="openArea('islam')"><span class="island-icon">📚</span><strong>Islam-Wissen</strong><small>Iman, Islam & Ramadan</small></button>
       <button class="island" onclick="openArea('prophets')"><span class="island-icon">🌟</span><strong>Propheten-Geschichten</strong><small>25 Propheten im Koran</small></button>
+      <button class="island" onclick="showScreen('hijriCalendarScreen');renderHijriCalendar()"><span class="island-icon">🌙</span><strong>Hijri-Kalender</strong><small>Islamische Monate & Hilal</small></button>
 
     </div>
   </div>
@@ -272,6 +292,26 @@ body{padding-bottom:92px}
     <div class="progress"><span id="monthProgress" style="width:0%"></span></div>
     <p class="small" id="monthRequirement">Schließe Lektionen ab und bestehe die Monatsprüfung, um die nächste Stufe freizuschalten.</p>
     <button class="secondary" onclick="startExam()" id="examButton">Monatsprüfung starten</button>
+  </div>
+</section>
+
+<section id="hijriCalendarScreen" class="screen">
+  <div class="backline"><button onclick="showScreen('worldScreen')">← Lernwelt</button><b>التقويم الهجري</b></div>
+  <div class="section-head"><div><h2>🌙 التقويم الهجري</h2><p>Die islamischen Monate und der aktuelle Hilal.</p></div></div>
+  <div class="hijri-hero">
+    <div id="hijriMoonIcon" class="hijri-moon" aria-label="Aktuelle Mondphase">🌒</div>
+    <div id="hijriMoonName" class="hijri-moon-caption">Hilal</div>
+    <div id="hijriTodayArabic" style="font-size:1.3rem;font-weight:900;margin-top:12px" dir="rtl">التاريخ الهجري</div>
+    <div id="hijriGregorianDate" class="small" style="color:#e2eee5;margin-top:5px"></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="barline"><b>Die 12 islamischen Monate</b><span class="small">Wähle eine Kugel</span></div>
+    <div class="hijri-scroll-hint">← Wische nach links oder rechts →</div>
+    <div id="hijriMonthStrip" class="hijri-month-strip" aria-label="Islamische Monate"></div>
+    <div id="hijriSelectedDate" class="hijri-date-line" aria-live="polite"></div>
+    <div class="barline" style="margin-top:18px"><b>Tag auswählen</b><span id="hijriDayCount" class="small"></span></div>
+    <div id="hijriDayGrid" class="hijri-day-grid"></div>
+    <p class="small" style="margin-top:14px">Hinweis: Die Mondphase wird astronomisch angenähert. Der tatsächliche Beginn eines islamischen Monats kann je nach örtlicher Mondsichtung um einen Tag abweichen.</p>
   </div>
 </section>
 
@@ -630,6 +670,28 @@ function localDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.g
 function markLearningDay(){const today=localDateKey();if(state.lastStudyDate===today)return;const y=new Date();y.setDate(y.getDate()-1);const yesterday=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');state.streak=state.lastStudyDate===yesterday?state.streak+1:1;state.lastStudyDate=today;save();const milestone=[3,7,14,30].find(n=>state.streak===n);if(milestone)showToast('🏆 Neuer '+milestone+'-Tage-Pokal für '+(state.userName||'dich')+' freigeschaltet!')}
 function saveLearnerProfile(){const name=document.getElementById('learnerName').value.trim();if(!name){showToast('Bitte gib einen Namen ein.');return}state.userName=name;state.profileCreated=true;save();renderProfile();showToast('Dein Profil wurde auf diesem Gerät gespeichert!')} 
 function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+const hijriMonthNames=['مُحَرَّم','صَفَر','رَبِيع الأَوَّل','رَبِيع الآخِر','جُمَادَى الأُولَى','جُمَادَى الآخِرَة','رَجَب','شَعْبَان','رَمَضَان','شَوَّال','ذُو القَعْدَة','ذُو الحِجَّة'];
+let hijriSelectedMonth=0,hijriSelectedDay=1,hijriCurrent={year:0,month:1,day:1};
+function hijriParts(date){const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});const o={};f.formatToParts(date).forEach(x=>{if(x.type!=='literal')o[x.type]=Number(x.value)});return o;}
+function hijriMonthStart(year,month){const now=new Date();const start=new Date(now.getFullYear()-1,0,1);const end=new Date(now.getFullYear()+2,11,31);for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const h=hijriParts(d);if(h.year===year&&h.month===month&&h.day===1)return new Date(d.getFullYear(),d.getMonth(),d.getDate());}return null;}
+function hijriDaysInMonth(year,month){const start=hijriMonthStart(year,month);if(!start)return 30;let n=0;for(let d=new Date(start);n<31;d.setDate(d.getDate()+1)){const h=hijriParts(d);if(h.year!==year||h.month!==month)break;n++;}return Math.max(29,Math.min(30,n));}
+function moonPhase(date){const synodic=29.530588853,knownNewMoon=Date.UTC(2000,0,6,18,14);let age=((date.getTime()-knownNewMoon)/86400000%synodic+synodic)%synodic;const phases=[['🌑','Neumond'],['🌒','Zunehmende Sichel'],['🌓','Erstes Viertel'],['🌔','Zunehmender Mond'],['🌕','Vollmond'],['🌖','Abnehmender Mond'],['🌗','Letztes Viertel'],['🌘','Abnehmende Sichel']];return phases[Math.round(age/synodic*8)%8];}
+function renderHijriCalendar(){
+ const now=new Date(),cur=hijriParts(now);hijriCurrent=cur;
+ if(!hijriSelectedMonth)hijriSelectedMonth=cur.month;
+ if(hijriSelectedMonth<1||hijriSelectedMonth>12)hijriSelectedMonth=cur.month;
+ if(hijriSelectedMonth===cur.month)hijriSelectedDay=cur.day;
+ const phase=moonPhase(now);document.getElementById('hijriMoonIcon').textContent=phase[0];document.getElementById('hijriMoonName').textContent='Hilal · '+phase[1];
+ document.getElementById('hijriTodayArabic').textContent=cur.day+' · '+hijriMonthNames[cur.month-1]+' · '+cur.year+' هـ';
+ document.getElementById('hijriGregorianDate').textContent=new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}).format(now);
+ const strip=document.getElementById('hijriMonthStrip');strip.innerHTML='';
+ hijriMonthNames.forEach((name,i)=>{const month=i+1,b=document.createElement('button');b.type='button';b.className='hijri-month-ball'+(month===hijriSelectedMonth?' selected':'');b.innerHTML='<span class="arabic-month">'+name+'</span><small>'+(month===cur.month&&cur.year?'● Aktuell':'')+'</small>';b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(month===hijriSelectedMonth));b.onclick=()=>{hijriSelectedMonth=month;hijriSelectedDay=month===cur.month?cur.day:1;renderHijriCalendar();};strip.appendChild(b);});
+ const days=hijriDaysInMonth(cur.year,hijriSelectedMonth);hijriSelectedDay=Math.min(hijriSelectedDay,days);
+ document.getElementById('hijriSelectedDate').innerHTML='<div style="font-size:2rem;font-weight:950">'+hijriSelectedDay+'</div><div dir="rtl" style="font-size:1.25rem;font-weight:900">'+hijriMonthNames[hijriSelectedMonth-1]+' · '+cur.year+' هـ</div><div class="small">Ausgewählter islamischer Tag</div>';
+ document.getElementById('hijriDayCount').textContent=days+' Tage';const grid=document.getElementById('hijriDayGrid');grid.innerHTML='';
+ for(let d=1;d<=days;d++){const b=document.createElement('button');b.type='button';b.className='hijri-day'+(d===hijriSelectedDay?' selected':'')+(hijriSelectedMonth===cur.month&&d===cur.day?' today':'');b.textContent=d;b.setAttribute('aria-pressed',String(d===hijriSelectedDay));b.onclick=()=>{hijriSelectedDay=d;renderHijriCalendar();};grid.appendChild(b);}
+}
+
 function showScreen(id){
  const target=document.getElementById(id);if(!target)return;
  const previous=document.querySelector('.screen.active')?.id;
