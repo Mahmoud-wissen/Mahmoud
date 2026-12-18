@@ -1331,7 +1331,10 @@ function showTartilComparison(){
 let mahmoudFirebaseAuth=null;
 function firebaseConfigReady(){
  const c=window.MAHMOUD_FIREBASE_CONFIG;
- return !!(c && c.apiKey && c.authDomain && c.projectId && c.appId && !String(c.apiKey).includes('HIER_'));
+ return !!(c && c.apiKey && c.authDomain && c.projectId && c.appId &&
+   !String(c.apiKey).includes('HIER_') &&
+   !String(c.appId).includes('NOCH_EINTRAGEN') &&
+   !String(c.appId).includes('HIER_'));
 }
 function getMahmoudFirebaseAuth(){
  if(!firebaseConfigReady()) throw new Error('Firebase-Webkonfiguration fehlt noch. Trage die Web-App-Konfiguration in firebase-config.js ein.');

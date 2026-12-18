@@ -1,12 +1,12 @@
-/* Firebase-Web-App-Konfiguration für Mahmoud Lernwelt.
-   Firebase Console > Projekteinstellungen > Allgemein > Deine Apps > Web-App.
-   Kopiere dort das firebaseConfig-Objekt und trage die Werte unten ein.
-   Projekt-ID ist bereits bekannt; apiKey und appId dürfen NICHT erfunden werden. */
+/* Werte aus der hochgeladenen google-services.json übernommen.
+   HINWEIS: Diese Datei enthält Android-Konfiguration. Für Firebase Web Auth
+   wird zusätzlich die Web-App-ID aus Firebase > Projekteinstellungen > Deine Apps benötigt. */
 window.MAHMOUD_FIREBASE_CONFIG = {
-  apiKey: "HIER_API_KEY_EINTRAGEN",
+  apiKey: "AIzaSyA1dmwGvRZO_t5JbyCR_J33_swKd5fZfZg",
   authDomain: "mahmoud-ee58a.firebaseapp.com",
   projectId: "mahmoud-ee58a",
-  storageBucket: "HIER_STORAGE_BUCKET_EINTRAGEN",
-  messagingSenderId: "HIER_MESSAGING_SENDER_ID_EINTRAGEN",
-  appId: "HIER_APP_ID_EINTRAGEN"
+  storageBucket: "mahmoud-ee58a.firebasestorage.app",
+  messagingSenderId: "65393615330",
+  appId: "WEB_APP_ID_NOCH_EINTRAGEN",
+  googleOAuthClientId: "65393615330-7br341k68qi4mgqnp9137e3spj1e3rs2.apps.googleusercontent.com"
 };

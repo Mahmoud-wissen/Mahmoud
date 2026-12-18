@@ -29,3 +29,20 @@ NEUE VERSION: LESEN, KALENDER UND APP-INSTALLATION
 - „App“ startet die PWA-Installation, sofern der Browser sie anbietet. Andernfalls zeigt die App die Installationsanleitung.
 - Eine APK-Datei ist in diesem ZIP noch NICHT enthalten. Dafür muss das Android-Projekt gebaut und signiert werden. Der Android-Build-Workflow liegt im separaten Android-Projekt-ZIP.
 - Google-Anmeldung braucht weiterhin die echte Firebase-Web-App-Konfiguration; Platzhalter in firebase-config.js ersetzen, Google-Anbieter aktivieren und die GitHub-Pages-Domain freigeben.
+
+
+ERGÄNZUNG NACH UPLOAD VON google-services.json:
+- API-Key, Projekt-ID, Storage-Bucket, Projekt-Nummer und Google OAuth Client-ID
+  wurden aus der Android-Konfiguration übernommen.
+- Die hochgeladene Datei ist eine ANDROID-Konfiguration und enthält keine Firebase
+  Web-App-ID. Deshalb bleibt appId in firebase-config.js absichtlich als
+  WEB_APP_ID_NOCH_EINTRAGEN markiert und die Website blockiert den Google-Login,
+  bis die echte Web-App-ID eingetragen ist.
+- Firebase Console > Projekteinstellungen > Allgemein > Deine Apps:
+  Falls noch keine Web-App existiert, Web-App hinzufügen (</>), danach die
+  Web-App-ID (beginnt typischerweise mit 1:...) in firebase-config.js bei appId
+  eintragen.
+- Authentication > Sign-in method > Google aktivieren.
+- Authentication > Settings > Authorized domains: mahmoud-wissen.github.io
+  hinzufügen.
+- Danach Website-Dateien erneut auf GitHub Pages veröffentlichen.
